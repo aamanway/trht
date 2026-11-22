@@ -1,0 +1,103 @@
+<template>
+  <style>
+
+@font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+@font-face { font-family: 'Inter'; src: url('assets/fonts/Inter.ttf') format('truetype'); font-weight: 100 900; }
+@font-face { font-family: 'Roboto Mono'; src: url('assets/fonts/RobotoMono.ttf') format('truetype'); font-weight: 100 700; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; }
+
+.cap { position: absolute; left: 60px; right: 60px; top: 1330px; text-align: center;
+  font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 66px; line-height: 1.16;
+  letter-spacing: -0.01em; color: var(--color-ink); text-transform: uppercase; }
+.cap .w { display: inline-block; margin: 0 0.14em; }
+.cap .hl { position: relative; padding: 0 0.22em; color: #fff; }
+.cap .hl .box { position: absolute; left: 0; right: 0; top: 0.04em; bottom: 0.02em; background: var(--color-accent);
+  border-radius: 10px; transform-origin: left center; }
+.cap .hl .t { position: relative; }
+.cap .acc { color: var(--color-accent); }
+.sect { position: absolute; left: 90px; top: 352px; font-family: 'Inter', sans-serif; font-weight: 800;
+  font-size: 40px; color: var(--color-ink); letter-spacing: -0.01em; }
+.sect .n { font-family: 'Roboto Mono', monospace; font-weight: 500; color: #56618A; margin-right: 14px; }
+.win { position: absolute; left: 56px; width: 968px; top: 430px; background: #fff; border-radius: 28px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.45); overflow: hidden; font-family: 'Inter', sans-serif; color: #141A33; }
+.bar { height: 78px; display: flex; align-items: center; gap: 12px; padding: 0 26px; border-bottom: 1px solid #E6E9F2; }
+.dot { width: 18px; height: 18px; border-radius: 50%; }
+.url { margin-left: 16px; flex: 1; height: 50px; border-radius: 25px; background: #F1F3F8; display: flex; align-items: center;
+  padding: 0 24px; font-family: 'Roboto Mono', monospace; font-size: 25px; color: #1A2140; }
+.url .lock { width: 16px; height: 20px; margin-right: 14px; border-radius: 3px; background: #1A2140; position: relative; top: 2px; }
+.body { padding: 34px 40px 40px; }
+.chip { display: inline-block; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 25px; padding: 8px 16px;
+  border-radius: 10px; }
+.chip.blue { background: #E6EDFF; color: #2E66FF; }
+.chip.org { background: #FDEBDD; color: #C4500A; }
+.chip.green { background: #DFF6E6; color: #12873E; }
+.chip.gray { background: #ECEEF3; color: #5B6480; }
+.lot-t { font-weight: 800; font-size: 38px; margin-top: 18px; letter-spacing: -0.01em; }
+.lot-s { font-weight: 500; font-size: 25px; color: #6A7391; margin-top: 8px; }
+.mono-l { font-family: 'Roboto Mono', monospace; font-weight: 500; font-size: 24px; letter-spacing: 0.06em;
+  color: #6B7493; text-transform: uppercase; margin: 34px 0 14px; }
+.row { display: flex; align-items: center; justify-content: space-between; border: 2px solid #EDEFF5; border-radius: 18px;
+  padding: 22px 26px; margin-bottom: 14px; font-size: 30px; font-weight: 600; }
+.row .r { font-weight: 800; }
+.chk { width: 40px; height: 40px; border-radius: 10px; background: var(--color-accent); display: inline-flex;
+  align-items: center; justify-content: center; margin-right: 18px; flex: none; }
+.chk svg { width: 24px; height: 24px; }
+.lft { display: flex; align-items: center; }
+
+
+.logo { position: absolute; background: #fff; border-radius: 18px; display: flex; align-items: center; }
+.logo .mark { background: var(--color-accent); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 900;
+  display: flex; align-items: center; justify-content: center; border-radius: 12px; }
+.logo .wm { font-family: 'Montserrat', sans-serif; font-weight: 900; color: #141A33; letter-spacing: -0.01em; line-height: 1; }
+.logo .wm b { color: var(--color-accent); font-weight: 900; }
+.logo .tag { font-family: 'Inter', sans-serif; font-weight: 500; color: #4A5270; }
+.logo img { display: block; }
+
+
+#s5-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px; }
+.s5-tile { border: 2px solid #EDEFF5; border-radius: 20px; padding: 22px 24px; position: relative; }
+.s5-ic { width: 64px; height: 60px; }
+.s5-n { font-weight: 700; font-size: 29px; margin-top: 10px; }
+.s5-pr { font-weight: 800; font-size: 30px; color: #141A33; margin-top: 4px; }
+.s5-btn { margin-top: 16px; background: #2E66FF; color: #fff; font-weight: 700; font-size: 23px; border-radius: 12px; padding: 12px 0; text-align: center; }
+#s5-done { position: absolute; inset: 0; border-radius: 12px; background: #12873E; color: #fff; display: flex; align-items: center; justify-content: center; }
+#s5-btn0 { position: relative; overflow: hidden; }
+#s5-cur { position: absolute; left: 0; top: 0; width: 46px; height: 56px; z-index: 5; }
+#s5-search { margin-top: 20px; height: 62px; border-radius: 14px; border: 2px solid #E1E5EF; display: flex; align-items: center; padding: 0 20px;
+  font-size: 25px; color: #8A93AE; }
+
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920" data-duration="3.4">
+<div id="s5-sect" class="sect"><span class="n">05 /</span>Электрондық дүкен</div><div id="s5-win" class="win" style="top:430px;">
+  <div class="bar"><span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span>
+  <div class="url"><span class="lock"></span>zerdeleu.kz/e-dukan</div></div>
+  <div class="body"><span class="chip blue">Электрондық дүкен</span>
+<div id="s5-search">Тауарды іздеу…</div>
+<div id="s5-grid"><div id="s5-t0" class="s5-tile"><svg class="s5-ic" viewBox="0 0 80 76"><rect x="14" y="16" width="52" height="34" rx="4" fill="none" stroke="#2E66FF" stroke-width="5"/><path d="M6 58h68" stroke="#2E66FF" stroke-width="5" stroke-linecap="round"/></svg>
+<div class="s5-n">Ноутбук</div><div class="s5-pr">412 000 ₸</div><div id="s5-btn0" class="s5-btn">Себетке<div id="s5-done">Себетте ✓</div></div></div><div id="s5-t1" class="s5-tile"><svg class="s5-ic" viewBox="0 0 80 76"><rect x="16" y="10" width="48" height="16" rx="3" fill="none" stroke="#2E66FF" stroke-width="5"/><rect x="8" y="26" width="64" height="26" rx="5" fill="none" stroke="#2E66FF" stroke-width="5"/><rect x="20" y="44" width="40" height="22" rx="3" fill="#fff" stroke="#2E66FF" stroke-width="5"/></svg>
+<div class="s5-n">Принтер</div><div class="s5-pr">96 500 ₸</div><div id="s5-btn1" class="s5-btn">Себетке</div></div><div id="s5-t2" class="s5-tile"><svg class="s5-ic" viewBox="0 0 80 76"><path d="M22 8h26l14 14v48H22z" fill="none" stroke="#2E66FF" stroke-width="5" stroke-linejoin="round"/><path d="M30 38h22M30 50h22" stroke="#2E66FF" stroke-width="5" stroke-linecap="round"/></svg>
+<div class="s5-n">A4 қағазы</div><div class="s5-pr">2 450 ₸</div><div id="s5-btn2" class="s5-btn">Себетке</div></div><div id="s5-t3" class="s5-tile"><svg class="s5-ic" viewBox="0 0 80 76"><rect x="8" y="10" width="64" height="40" rx="5" fill="none" stroke="#2E66FF" stroke-width="5"/><path d="M40 50v12M26 66h28" stroke="#2E66FF" stroke-width="5" stroke-linecap="round"/></svg>
+<div class="s5-n">Монитор</div><div class="s5-pr">118 900 ₸</div><div id="s5-btn3" class="s5-btn">Себетке</div></div></div></div>
+</div><svg id="s5-cur" viewBox="0 0 46 56"><path d="M4 3l36 27-16 3 9 18-7 3-9-18-13 11z" fill="#141A33" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><div id="s5-cap" class="cap"><span id="s5-w0" class="w">Тауар</span><br><span id="s5-w1" class="w hl"><span class="box"></span><span class="t">каталогтан</span></span><br><span id="s5-w2" class="w">таңдалады</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s5-win", {opacity:0, y:70}, {opacity:1, y:0, duration:0.38, ease:"power3.out"}, 0.05);
+tl.fromTo("#s5-sect", {opacity:0, x:-30}, {opacity:1, x:0, duration:0.3, ease:"power3.out"}, 0);
+tl.fromTo("#s5-t0", {opacity:0, y:24}, {opacity:1, y:0, duration:0.3, ease:"power2.out"}, 0.4);
+tl.fromTo("#s5-t1", {opacity:0, y:24}, {opacity:1, y:0, duration:0.3, ease:"power2.out"}, 0.52);
+tl.fromTo("#s5-t2", {opacity:0, y:24}, {opacity:1, y:0, duration:0.3, ease:"power2.out"}, 0.64);
+tl.fromTo("#s5-t3", {opacity:0, y:24}, {opacity:1, y:0, duration:0.3, ease:"power2.out"}, 0.76);
+tl.set("#s5-cur", {opacity:0, x:900, y:1240, scale:1}, 0);
+tl.to("#s5-cur", {opacity:1, duration:0.15}, 1.0);
+tl.to("#s5-cur", {x:420, y:905, duration:0.6, ease:"power2.inOut"}, 1.15);
+tl.to("#s5-cur", {scale:0.85, duration:0.08, yoyo:true, repeat:1, ease:"power1.inOut"}, 1.77);
+tl.fromTo("#s5-done", {opacity:0}, {opacity:1, duration:0.18, ease:"power1.out"}, 1.85);
+tl.fromTo("#s5-w0", {opacity:0, y:26}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 1.0);
+tl.fromTo("#s5-w1", {opacity:0, y:26}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 1.24);
+tl.fromTo("#s5-w1 .box", {scaleX:0}, {scaleX:1, duration:0.25, ease:"power3.out"}, 1.24);
+tl.fromTo("#s5-w2", {opacity:0, y:26}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 1.48);
+    window.__timelines["s5"] = tl;
+  </script>
+</template>
