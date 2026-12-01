@@ -1,0 +1,59 @@
+<template>
+  <style>
+
+@font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+@font-face { font-family: 'Inter'; src: url('assets/fonts/Inter.ttf') format('truetype'); font-weight: 100 900; }
+
+
+#root { position: absolute; inset: 0; overflow: hidden; }
+.cap { position: absolute; left: 60px; right: 60px; top: 1230px; text-align: center;
+  font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 64px; line-height: 1.18;
+  letter-spacing: -0.01em; color: var(--color-ink); text-transform: uppercase; }
+.cap .w { display: inline-block; margin: 0 0.12em; }
+.cap .hl { position: relative; padding: 0 0.22em; color: #fff; }
+.cap .hl .box { position: absolute; left: 0; right: 0; top: 0.04em; bottom: 0.02em; background: var(--color-accent);
+  border-radius: 12px; transform-origin: left center; }
+.cap .hl .t { position: relative; }
+.sub { position: absolute; left: 80px; right: 80px; top: 1480px; text-align: center; font-family: 'Inter', sans-serif;
+  font-weight: 500; font-size: 32px; line-height: 1.35; color: #7A6158; }
+.sect { position: absolute; left: 90px; top: 250px; font-family: 'Inter', sans-serif; font-weight: 800;
+  font-size: 42px; color: var(--color-ink); letter-spacing: -0.01em; }
+.sect .n { font-weight: 600; color: var(--color-accent); margin-right: 14px; }
+.card { position: absolute; left: 60px; width: 960px; top: 340px; background: #FFFFFF; border-radius: 36px;
+  box-shadow: 0 30px 70px rgba(110,60,40,0.14); overflow: hidden; font-family: 'Inter', sans-serif; color: #2A1D1A;
+  padding: 48px 50px; }
+.k { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: #A08479; margin-bottom: 26px; }
+.row { display: flex; align-items: center; border-radius: 22px; background: #FBF5F1; padding: 26px 28px; margin-bottom: 18px;
+  font-size: 34px; font-weight: 600; line-height: 1.25; }
+.row .ic { width: 60px; height: 60px; border-radius: 50%; flex: none; margin-right: 26px; display: flex; align-items: center;
+  justify-content: center; font-weight: 800; font-size: 30px; color: #fff; background: var(--color-accent); }
+.row .ic.no { background: #E9DDD7; color: #8B5E50; }
+.row .ic svg { width: 32px; height: 32px; }
+.row small { display: block; font-size: 26px; font-weight: 500; color: #8A7268; margin-top: 4px; }
+
+
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920" data-duration="5.6">
+<div id="s5-sect" class="sect"><span class="n">05 /</span>Восстановление</div><div id="s5-card" class="card"><div class="k">Первые 2 недели</div><div id="s5-r0" class="row"><span id="s5-i0" class="ic"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>Отёк и синяки — 3–7 дней<small>проходят самостоятельно</small></div></div><div id="s5-r1" class="row"><span id="s5-i1" class="ic"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>Без сауны, бани и спортзала</div></div><div id="s5-r2" class="row"><span id="s5-i2" class="ic"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>Без массажа лица и активной мимики</div></div><div id="s5-r3" class="row"><span id="s5-i3" class="ic"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>Не спать лицом в подушку</div></div></div><div id="s5-cap" class="cap"><span id="s5-w0" class="w">Обычная</span><span id="s5-w1" class="w">жизнь</span><br><span id="s5-w2" class="w">через</span><span id="s5-w3" class="w hl"><span class="box"></span><span class="t">неделю</span></span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s5-sect", {opacity:0, x:-30}, {opacity:1, x:0, duration:0.3, ease:"power3.out"}, 0);
+tl.fromTo("#s5-r0", {opacity:0, y:24}, {opacity:1, y:0, duration:0.3, ease:"power2.out"}, 0.55);
+tl.fromTo("#s5-i0", {scale:0}, {scale:1, duration:0.24, ease:"back.out(2.4)"}, 0.73);
+tl.fromTo("#s5-r1", {opacity:0, y:24}, {opacity:1, y:0, duration:0.3, ease:"power2.out"}, 0.95);
+tl.fromTo("#s5-i1", {scale:0}, {scale:1, duration:0.24, ease:"back.out(2.4)"}, 1.13);
+tl.fromTo("#s5-r2", {opacity:0, y:24}, {opacity:1, y:0, duration:0.3, ease:"power2.out"}, 1.35);
+tl.fromTo("#s5-i2", {scale:0}, {scale:1, duration:0.24, ease:"back.out(2.4)"}, 1.53);
+tl.fromTo("#s5-r3", {opacity:0, y:24}, {opacity:1, y:0, duration:0.3, ease:"power2.out"}, 1.75);
+tl.fromTo("#s5-i3", {scale:0}, {scale:1, duration:0.24, ease:"back.out(2.4)"}, 1.93);
+tl.fromTo("#s5-card", {opacity:0, y:70}, {opacity:1, y:0, duration:0.4, ease:"power3.out"}, 0.05);
+tl.fromTo("#s5-w0", {opacity:0, y:26}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 1.80);
+tl.fromTo("#s5-w1", {opacity:0, y:26}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 2.02);
+tl.fromTo("#s5-w2", {opacity:0, y:26}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 2.24);
+tl.fromTo("#s5-w3", {opacity:0, y:26}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 2.46);
+tl.fromTo("#s5-w3 .box", {scaleX:0}, {scaleX:1, duration:0.25, ease:"power3.out"}, 2.46);
+    window.__timelines["s5"] = tl;
+  </script>
+</template>

@@ -1,0 +1,79 @@
+<template>
+  <style>
+
+@font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+@font-face { font-family: 'Inter'; src: url('assets/fonts/Inter.ttf') format('truetype'); font-weight: 100 900; }
+
+
+#root { position: absolute; inset: 0; overflow: hidden; }
+.cap { position: absolute; left: 60px; right: 60px; top: 1230px; text-align: center;
+  font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 64px; line-height: 1.18;
+  letter-spacing: -0.01em; color: var(--color-ink); text-transform: uppercase; }
+.cap .w { display: inline-block; margin: 0 0.12em; }
+.cap .hl { position: relative; padding: 0 0.22em; color: #fff; }
+.cap .hl .box { position: absolute; left: 0; right: 0; top: 0.04em; bottom: 0.02em; background: var(--color-accent);
+  border-radius: 12px; transform-origin: left center; }
+.cap .hl .t { position: relative; }
+.sub { position: absolute; left: 80px; right: 80px; top: 1480px; text-align: center; font-family: 'Inter', sans-serif;
+  font-weight: 500; font-size: 32px; line-height: 1.35; color: #7A6158; }
+.sect { position: absolute; left: 90px; top: 250px; font-family: 'Inter', sans-serif; font-weight: 800;
+  font-size: 42px; color: var(--color-ink); letter-spacing: -0.01em; }
+.sect .n { font-weight: 600; color: var(--color-accent); margin-right: 14px; }
+.card { position: absolute; left: 60px; width: 960px; top: 340px; background: #FFFFFF; border-radius: 36px;
+  box-shadow: 0 30px 70px rgba(110,60,40,0.14); overflow: hidden; font-family: 'Inter', sans-serif; color: #2A1D1A;
+  padding: 48px 50px; }
+.k { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: #A08479; margin-bottom: 26px; }
+.row { display: flex; align-items: center; border-radius: 22px; background: #FBF5F1; padding: 26px 28px; margin-bottom: 18px;
+  font-size: 34px; font-weight: 600; line-height: 1.25; }
+.row .ic { width: 60px; height: 60px; border-radius: 50%; flex: none; margin-right: 26px; display: flex; align-items: center;
+  justify-content: center; font-weight: 800; font-size: 30px; color: #fff; background: var(--color-accent); }
+.row .ic.no { background: #E9DDD7; color: #8B5E50; }
+.row .ic svg { width: 32px; height: 32px; }
+.row small { display: block; font-size: 26px; font-weight: 500; color: #8A7268; margin-top: 4px; }
+
+
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920" data-duration="6.0">
+<div id="s1-sect" class="sect"><span class="n">01 /</span>Что это</div><div id="s1-card" class="card" style="padding:0;top:330px"><svg id="s1-eye" viewBox="0 0 800 520" width="960" style="display:block;margin:0 auto">
+  <defs><clipPath id="s1-clip"><path d="M180 300 Q400 170 620 300 Q400 390 180 300 Z"/></clipPath>
+  <radialGradient id="s1-sk" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#F6DCCB"/><stop offset="1" stop-color="#EDC8B2"/></radialGradient></defs>
+  <rect x="0" y="0" width="800" height="520" rx="40" fill="url(#s1-sk)"/>
+  <path id="s1-brow" d="M140 150 Q400 78 690 168" fill="none" stroke="#6B4A3F" stroke-width="30" stroke-linecap="round"/>
+  <path d="M180 300 Q400 170 620 300 Q400 390 180 300 Z" fill="#FFFDFB"/>
+  <g clip-path="url(#s1-clip)"><circle cx="400" cy="292" r="74" fill="#8A6A4E"/><circle cx="400" cy="292" r="34" fill="#1E1412"/>
+  <circle cx="422" cy="270" r="13" fill="#fff" opacity="0.9"/></g>
+  <path d="M180 300 Q400 170 620 300" fill="none" stroke="#2A1D1A" stroke-width="7" stroke-linecap="round"/>
+  <line x1="230" y1="270" x2="216" y2="244" stroke="#2A1D1A" stroke-width="5" stroke-linecap="round"/><line x1="290" y1="244" x2="282" y2="218" stroke="#2A1D1A" stroke-width="5" stroke-linecap="round"/><line x1="350" y1="230" x2="347" y2="204" stroke="#2A1D1A" stroke-width="5" stroke-linecap="round"/><line x1="410" y1="227" x2="412" y2="201" stroke="#2A1D1A" stroke-width="5" stroke-linecap="round"/><line x1="470" y1="233" x2="476" y2="207" stroke="#2A1D1A" stroke-width="5" stroke-linecap="round"/><line x1="530" y1="248" x2="540" y2="222" stroke="#2A1D1A" stroke-width="5" stroke-linecap="round"/><line x1="585" y1="272" x2="600" y2="246" stroke="#2A1D1A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M180 300 Q400 390 620 300" fill="none" stroke="#B88C79" stroke-width="4" stroke-linecap="round"/>
+  <path id="s1-hood" d="M168 292 Q400 150 632 292 Q400 214 168 292 Z" fill="#EBC3AC"/>
+  <path id="s1-crease" d="M168 292 Q400 150 632 292" fill="none" stroke="#B9826C" stroke-width="5" stroke-linecap="round"/>
+  <path id="s1-th0" d="M660 196 Q470 150 250 196" pathLength="1" fill="none" stroke="var(--color-accent)" stroke-width="5" stroke-linecap="butt" stroke-dasharray="1" stroke-dashoffset="1"/><path id="s1-th1" d="M650 236 Q460 196 300 226" pathLength="1" fill="none" stroke="var(--color-accent)" stroke-width="5" stroke-linecap="butt" stroke-dasharray="1" stroke-dashoffset="1"/><path id="s1-th2" d="M640 158 Q470 118 220 160" pathLength="1" fill="none" stroke="var(--color-accent)" stroke-width="5" stroke-linecap="butt" stroke-dasharray="1" stroke-dashoffset="1"/><g id="s1-ar0" opacity="0"><path d="M300 120 l0 -46 M286 88 l14 -14 l14 14" fill="none" stroke="var(--color-accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g id="s1-ar1" opacity="0"><path d="M400 102 l0 -46 M386 70 l14 -14 l14 14" fill="none" stroke="var(--color-accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g id="s1-ar2" opacity="0"><path d="M500 112 l0 -46 M486 80 l14 -14 l14 14" fill="none" stroke="var(--color-accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
+<div style="padding:34px 50px 40px;font-size:32px;line-height:1.4;font-weight:500;color:#5B4640">
+<div id="s1-t0">Через микропроколы под кожу вводят <b style="color:#2A1D1A">рассасывающиеся нити</b> (PDO).</div>
+<div id="s1-t1" style="margin-top:14px">Они натягивают ткани и запускают выработку <b style="color:#2A1D1A">коллагена</b>.</div></div></div><div id="s1-cap" class="cap" style="top:1480px"><span id="s1-w0" class="w">Нити</span><br><span id="s1-w1" class="w hl"><span class="box"></span><span class="t">приподнимают</span></span><span id="s1-w2" class="w">кожу</span><span id="s1-w3" class="w">века</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s1-sect", {opacity:0, x:-30}, {opacity:1, x:0, duration:0.3, ease:"power3.out"}, 0);
+tl.fromTo("#s1-card", {opacity:0, y:70}, {opacity:1, y:0, duration:0.4, ease:"power3.out"}, 0.05);
+tl.to("#s1-th0", {attr:{"stroke-dashoffset":0}, duration:0.6, ease:"power2.out"}, 0.9);
+tl.to("#s1-th1", {attr:{"stroke-dashoffset":0}, duration:0.6, ease:"power2.out"}, 1.15);
+tl.to("#s1-th2", {attr:{"stroke-dashoffset":0}, duration:0.6, ease:"power2.out"}, 1.4);
+tl.fromTo("#s1-ar0", {opacity:0, y:20}, {opacity:1, y:0, duration:0.3, ease:"power2.out"}, 2.2);
+tl.fromTo("#s1-ar1", {opacity:0, y:20}, {opacity:1, y:0, duration:0.3, ease:"power2.out"}, 2.3);
+tl.fromTo("#s1-ar2", {opacity:0, y:20}, {opacity:1, y:0, duration:0.3, ease:"power2.out"}, 2.4);
+tl.to("#s1-hood", {attr:{d:"M176 286 Q400 92 624 286 Q400 150 176 286 Z"}, duration:1.0, ease:"power2.inOut"}, 2.3);
+tl.to("#s1-crease", {attr:{d:"M176 286 Q400 92 624 286"}, duration:1.0, ease:"power2.inOut"}, 2.3);
+tl.to("#s1-brow", {attr:{d:"M140 140 Q400 56 690 140"}, duration:1.0, ease:"power2.inOut"}, 2.3);
+tl.fromTo("#s1-t0", {opacity:0, y:16}, {opacity:1, y:0, duration:0.3, ease:"power2.out"}, 0.60);
+tl.fromTo("#s1-t1", {opacity:0, y:16}, {opacity:1, y:0, duration:0.3, ease:"power2.out"}, 1.60);
+tl.fromTo("#s1-w0", {opacity:0, y:26}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 2.40);
+tl.fromTo("#s1-w1", {opacity:0, y:26}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 2.62);
+tl.fromTo("#s1-w1 .box", {scaleX:0}, {scaleX:1, duration:0.25, ease:"power3.out"}, 2.62);
+tl.fromTo("#s1-w2", {opacity:0, y:26}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 2.84);
+tl.fromTo("#s1-w3", {opacity:0, y:26}, {opacity:1, y:0, duration:0.22, ease:"power2.out"}, 3.06);
+    window.__timelines["s1"] = tl;
+  </script>
+</template>

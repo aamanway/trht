@@ -1,0 +1,80 @@
+<template>
+  <style>
+
+@font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; }
+@font-face { font-family: 'Inter'; src: url('assets/fonts/Inter.ttf') format('truetype'); font-weight: 100 900; }
+
+
+#root { position: absolute; inset: 0; overflow: hidden; }
+.cap { position: absolute; left: 60px; right: 60px; top: 1230px; text-align: center;
+  font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 64px; line-height: 1.18;
+  letter-spacing: -0.01em; color: var(--color-ink); text-transform: uppercase; }
+.cap .w { display: inline-block; margin: 0 0.12em; }
+.cap .hl { position: relative; padding: 0 0.22em; color: #fff; }
+.cap .hl .box { position: absolute; left: 0; right: 0; top: 0.04em; bottom: 0.02em; background: var(--color-accent);
+  border-radius: 12px; transform-origin: left center; }
+.cap .hl .t { position: relative; }
+.sub { position: absolute; left: 80px; right: 80px; top: 1480px; text-align: center; font-family: 'Inter', sans-serif;
+  font-weight: 500; font-size: 32px; line-height: 1.35; color: #7A6158; }
+.sect { position: absolute; left: 90px; top: 250px; font-family: 'Inter', sans-serif; font-weight: 800;
+  font-size: 42px; color: var(--color-ink); letter-spacing: -0.01em; }
+.sect .n { font-weight: 600; color: var(--color-accent); margin-right: 14px; }
+.card { position: absolute; left: 60px; width: 960px; top: 340px; background: #FFFFFF; border-radius: 36px;
+  box-shadow: 0 30px 70px rgba(110,60,40,0.14); overflow: hidden; font-family: 'Inter', sans-serif; color: #2A1D1A;
+  padding: 48px 50px; }
+.k { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: #A08479; margin-bottom: 26px; }
+.row { display: flex; align-items: center; border-radius: 22px; background: #FBF5F1; padding: 26px 28px; margin-bottom: 18px;
+  font-size: 34px; font-weight: 600; line-height: 1.25; }
+.row .ic { width: 60px; height: 60px; border-radius: 50%; flex: none; margin-right: 26px; display: flex; align-items: center;
+  justify-content: center; font-weight: 800; font-size: 30px; color: #fff; background: var(--color-accent); }
+.row .ic.no { background: #E9DDD7; color: #8B5E50; }
+.row .ic svg { width: 32px; height: 32px; }
+.row small { display: block; font-size: 26px; font-weight: 500; color: #8A7268; margin-top: 4px; }
+
+
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920" data-duration="4.4">
+<div id="outro-ill" style="position:absolute;left:160px;right:160px;top:330px;border-radius:40px;overflow:hidden;
+box-shadow:0 30px 70px rgba(110,60,40,0.16)"><svg id="outro-eye" viewBox="0 0 800 520" width="760" style="display:block;margin:0 auto">
+  <defs><clipPath id="outro-clip"><path d="M180 300 Q400 170 620 300 Q400 390 180 300 Z"/></clipPath>
+  <radialGradient id="outro-sk" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#F6DCCB"/><stop offset="1" stop-color="#EDC8B2"/></radialGradient></defs>
+  <rect x="0" y="0" width="800" height="520" rx="40" fill="url(#outro-sk)"/>
+  <path id="outro-brow" d="M140 140 Q400 56 690 140" fill="none" stroke="#6B4A3F" stroke-width="30" stroke-linecap="round"/>
+  <path d="M180 300 Q400 170 620 300 Q400 390 180 300 Z" fill="#FFFDFB"/>
+  <g clip-path="url(#outro-clip)"><circle cx="400" cy="292" r="74" fill="#8A6A4E"/><circle cx="400" cy="292" r="34" fill="#1E1412"/>
+  <circle cx="422" cy="270" r="13" fill="#fff" opacity="0.9"/></g>
+  <path d="M180 300 Q400 170 620 300" fill="none" stroke="#2A1D1A" stroke-width="7" stroke-linecap="round"/>
+  <line x1="230" y1="270" x2="216" y2="244" stroke="#2A1D1A" stroke-width="5" stroke-linecap="round"/><line x1="290" y1="244" x2="282" y2="218" stroke="#2A1D1A" stroke-width="5" stroke-linecap="round"/><line x1="350" y1="230" x2="347" y2="204" stroke="#2A1D1A" stroke-width="5" stroke-linecap="round"/><line x1="410" y1="227" x2="412" y2="201" stroke="#2A1D1A" stroke-width="5" stroke-linecap="round"/><line x1="470" y1="233" x2="476" y2="207" stroke="#2A1D1A" stroke-width="5" stroke-linecap="round"/><line x1="530" y1="248" x2="540" y2="222" stroke="#2A1D1A" stroke-width="5" stroke-linecap="round"/><line x1="585" y1="272" x2="600" y2="246" stroke="#2A1D1A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M180 300 Q400 390 620 300" fill="none" stroke="#B88C79" stroke-width="4" stroke-linecap="round"/>
+  <path id="outro-hood" d="M176 286 Q400 92 624 286 Q400 150 176 286 Z" fill="#EBC3AC"/>
+  <path id="outro-crease" d="M176 286 Q400 92 624 286" fill="none" stroke="#B9826C" stroke-width="5" stroke-linecap="round"/>
+  
+</svg></div>
+<div id="outro-k" style="position:absolute;left:0;right:0;top:880px;text-align:center;font-family:Inter;font-weight:700;
+font-size:30px;letter-spacing:0.22em;color:var(--color-accent)">ГЛАВНОЕ</div>
+<div id="outro-cap" style="position:absolute;left:70px;right:70px;top:950px;text-align:center;font-family:Montserrat;
+font-weight:900;font-size:66px;line-height:1.18;text-transform:uppercase;color:var(--color-ink)">
+<span id="outro-w0" style="display:inline-block">Сначала —</span><br>
+<span id="outro-w1" style="display:inline-block;position:relative;padding:0 0.22em;color:#fff">
+<span class="box" style="position:absolute;inset:0.04em 0 0.02em 0;background:var(--color-accent);border-radius:12px;transform-origin:left center"></span>
+<span style="position:relative">консультация</span></span><br>
+<span id="outro-w2" style="display:inline-block">врача</span></div>
+<div id="outro-sub" class="sub" style="top:1290px">Метод подбирает косметолог или пластический хирург после осмотра</div>
+<div id="outro-dis" style="position:absolute;left:90px;right:90px;top:1440px;text-align:center;font-family:Inter;font-size:28px;
+line-height:1.4;color:#A08479">Видео носит ознакомительный характер и не заменяет консультацию специалиста.
+Имеются противопоказания.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+tl.fromTo("#outro-ill", {opacity:0, scale:0.94}, {opacity:1, scale:1, duration:0.5, ease:"power3.out"}, 0);
+tl.fromTo("#outro-k", {opacity:0, y:16}, {opacity:1, y:0, duration:0.3, ease:"power2.out"}, 0.30);
+tl.fromTo("#outro-w0", {opacity:0, y:26}, {opacity:1, y:0, duration:0.3, ease:"power2.out"}, 0.50);
+tl.fromTo("#outro-w1", {opacity:0, y:26}, {opacity:1, y:0, duration:0.3, ease:"power2.out"}, 0.75);
+tl.fromTo("#outro-w1 .box", {scaleX:0}, {scaleX:1, duration:0.25, ease:"power3.out"}, 0.75);
+tl.fromTo("#outro-w2", {opacity:0, y:26}, {opacity:1, y:0, duration:0.3, ease:"power2.out"}, 1.00);
+tl.fromTo("#outro-sub", {opacity:0, y:16}, {opacity:1, y:0, duration:0.3, ease:"power2.out"}, 1.20);
+tl.fromTo("#outro-dis", {opacity:0, y:10}, {opacity:1, y:0, duration:0.3, ease:"power2.out"}, 1.40);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>
