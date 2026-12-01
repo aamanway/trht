@@ -37,7 +37,7 @@ CSS = """
   justify-content: center; font-weight: 800; font-size: 30px; color: #fff; background: var(--color-accent); }
 .row .ic.no { background: #E9DDD7; color: #8B5E50; }
 .row .ic svg { width: 32px; height: 32px; }
-.row small { display: block; font-size: 26px; font-weight: 500; color: #8A7268; margin-top: 4px; }
+.row small { display: block; font-size: 28px; font-weight: 500; color: #8A7268; margin-top: 4px; }
 """
 
 CHECK = '<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -198,22 +198,22 @@ def scene(cid, dur):
 
 
 # HOOK
-cid = scene("hook", 3.2)
+cid = scene("hook", 4.4)
 tl = TL()
 body = f'''<div id="hook-k" style="position:absolute;left:0;right:0;top:270px;text-align:center;font-family:Inter;font-weight:700;
 font-size:30px;letter-spacing:0.22em;color:var(--color-accent)">КОСМЕТОЛОГИЯ</div>
 <div id="hook-ill" style="position:absolute;left:60px;right:60px;top:360px;border-radius:40px;overflow:hidden;
 box-shadow:0 30px 70px rgba(110,60,40,0.16)">{eye_svg("hook", before=True, w=960)}</div>'''
-tl.add('tl.to("#hook-hood", {attr:{d:"%s"}, duration:0.9, ease:"power2.inOut"}, 1.9);' % HOOD_AFTER)
-tl.add('tl.to("#hook-crease", {attr:{d:"%s"}, duration:0.9, ease:"power2.inOut"}, 1.9);' % CREASE_AFTER)
-tl.add('tl.to("#hook-brow", {attr:{d:"%s"}, duration:0.9, ease:"power2.inOut"}, 1.9);' % BROW_AFTER)
+tl.add('tl.to("#hook-hood", {attr:{d:"%s"}, duration:0.9, ease:"power2.inOut"}, 2.6);' % HOOD_AFTER)
+tl.add('tl.to("#hook-crease", {attr:{d:"%s"}, duration:0.9, ease:"power2.inOut"}, 2.6);' % CREASE_AFTER)
+tl.add('tl.to("#hook-brow", {attr:{d:"%s"}, duration:0.9, ease:"power2.inOut"}, 2.6);' % BROW_AFTER)
 body += caption("hook", words("Нитевая | блефаропластика | верхних век", hl={"блефаропластика"}), tl, 0.35)
 body += '<div id="hook-sub" class="sub">Подтяжка века без скальпеля: как это работает</div>'
-tl.rise("#hook-sub", 1.2, y=16)
-write_comp(cid, 3.2, body, tl)
+tl.rise("#hook-sub", 2.3, y=16)
+write_comp(cid, 4.4, body, tl)
 
 # S1 — что это
-cid = scene("s1", 6.0)
+cid = scene("s1", 6.88)
 tl = TL()
 body = section(cid, 1, "Что это", tl)
 body += f'''<div id="s1-card" class="card" style="padding:0;top:330px">{eye_svg("s1", before=True, threads=True, w=960)}
@@ -231,10 +231,10 @@ tl.add('tl.to("#s1-brow", {attr:{d:"%s"}, duration:1.0, ease:"power2.inOut"}, 2.
 tl.rise("#s1-t0", 0.6, y=16)
 tl.rise("#s1-t1", 1.6, y=16)
 body += caption(cid, words("Нити | приподнимают кожу века", hl={"приподнимают"}), tl, 2.4).replace('class="cap"', 'class="cap" style="top:1480px"')
-write_comp(cid, 6.0, body, tl)
+write_comp(cid, 6.88, body, tl)
 
 # S2 — кому подходит
-cid = scene("s2", 5.4)
+cid = scene("s2", 5.23)
 tl = TL()
 body = section(cid, 2, "Кому подходит", tl)
 body += f'''<div id="s2-card" class="card"><div class="k">Показания</div>{rows(cid, [
@@ -245,10 +245,10 @@ body += f'''<div id="s2-card" class="card"><div class="k">Показания</di
 ], tl, 0.55, gap=0.4)}</div>'''
 card_in(cid, tl)
 body += caption(cid, words("При начальном | нависании века", hl={"нависании"}), tl, 1.7)
-write_comp(cid, 5.4, body, tl)
+write_comp(cid, 5.23, body, tl)
 
 # S3 — как проходит
-cid = scene("s3", 5.8)
+cid = scene("s3", 5.81)
 tl = TL()
 body = section(cid, 3, "Как проходит", tl)
 body += f'''<div id="s3-card" class="card"><div class="k">Процедура</div>{rows(cid, [
@@ -259,10 +259,10 @@ body += f'''<div id="s3-card" class="card"><div class="k">Процедура</di
 ], tl, 0.55, gap=0.42, icon="num")}</div>'''
 card_in(cid, tl)
 body += caption(cid, words("30–60_минут | без разрезов", hl={"30–60_минут"}), tl, 1.9)
-write_comp(cid, 5.8, body, tl)
+write_comp(cid, 5.81, body, tl)
 
 # S4 — результат (шкала времени)
-cid = scene("s4", 5.8)
+cid = scene("s4", 5.58)
 tl = TL()
 body = section(cid, 4, "Результат", tl)
 steps = [
@@ -287,10 +287,10 @@ background:#EAD3C8;transform-origin:top center"></div>{"".join(items)}</div>
 card_in(cid, tl)
 tl.add('tl.fromTo("#s4-line", {scaleY:0}, {scaleY:1, duration:1.6, ease:"power1.inOut"}, 0.6);')
 body += caption(cid, words("Эффект | до 1,5_лет", hl={"1,5_лет"}), tl, 2.2)
-write_comp(cid, 5.8, body, tl)
+write_comp(cid, 5.58, body, tl)
 
 # S5 — восстановление
-cid = scene("s5", 5.6)
+cid = scene("s5", 5.65)
 tl = TL()
 body = section(cid, 5, "Восстановление", tl)
 body += f'''<div id="s5-card" class="card"><div class="k">Первые 2 недели</div>{rows(cid, [
@@ -301,10 +301,10 @@ body += f'''<div id="s5-card" class="card"><div class="k">Первые 2 нед�
 ], tl, 0.55, gap=0.4)}</div>'''
 card_in(cid, tl)
 body += caption(cid, words("Обычная жизнь | через неделю", hl={"неделю"}), tl, 1.8)
-write_comp(cid, 5.6, body, tl)
+write_comp(cid, 5.65, body, tl)
 
 # S6 — противопоказания
-cid = scene("s6", 5.8)
+cid = scene("s6", 6.83)
 tl = TL()
 body = section(cid, 6, "Противопоказания", tl)
 body += f'''<div id="s6-card" class="card"><div class="k">Процедура не проводится</div>{rows(cid, [
@@ -316,10 +316,10 @@ body += f'''<div id="s6-card" class="card"><div class="k">Процедура н�
 ], tl, 0.5, gap=0.34, icon="cross")}</div>'''
 card_in(cid, tl)
 body += caption(cid, [("Подходит", ""), ("", "br"), ("не всем", "hl")], tl, 2.0)
-write_comp(cid, 5.8, body, tl)
+write_comp(cid, 6.83, body, tl)
 
 # S7 — сравнение с хирургией
-cid = scene("s7", 6.0)
+cid = scene("s7", 6.41)
 tl = TL()
 body = section(cid, 7, "Нити или операция?", tl)
 cmp_rows = [
@@ -343,10 +343,10 @@ letter-spacing:0.1em;text-transform:uppercase;color:#A08479"><div></div><div>Н�
 {"".join(cells)}</div>'''
 card_in(cid, tl)
 body += caption(cid, [("Нити", ""), ("—", ""), ("мягкая", ""), ("", "br"), ("альтернатива", "hl")], tl, 2.2)
-write_comp(cid, 6.0, body, tl)
+write_comp(cid, 6.41, body, tl)
 
 # OUTRO
-cid = scene("outro", 4.4)
+cid = scene("outro", 5.21)
 tl = TL()
 body = f'''<div id="outro-ill" style="position:absolute;left:160px;right:160px;top:330px;border-radius:40px;overflow:hidden;
 box-shadow:0 30px 70px rgba(110,60,40,0.16)">{eye_svg("outro", before=False, w=760)}</div>
@@ -361,7 +361,7 @@ font-weight:900;font-size:66px;line-height:1.18;text-transform:uppercase;color:v
 <span id="outro-w2" style="display:inline-block">врача</span></div>
 <div id="outro-sub" class="sub" style="top:1290px">Метод подбирает косметолог или пластический хирург после осмотра</div>
 <div id="outro-dis" style="position:absolute;left:90px;right:90px;top:1440px;text-align:center;font-family:Inter;font-size:28px;
-line-height:1.4;color:#A08479">Видео носит ознакомительный характер и не заменяет консультацию специалиста.
+line-height:1.4;color:#7A6158">Видео носит ознакомительный характер и не заменяет консультацию специалиста.
 Имеются противопоказания.</div>'''
 tl.add('tl.fromTo("#outro-ill", {opacity:0, scale:0.94}, {opacity:1, scale:1, duration:0.5, ease:"power3.out"}, 0);')
 tl.rise("#outro-k", 0.3, y=16)
@@ -371,7 +371,7 @@ tl.add('tl.fromTo("#outro-w1 .box", {scaleX:0}, {scaleX:1, duration:0.25, ease:"
 tl.rise("#outro-w2", 1.0)
 tl.rise("#outro-sub", 1.2, y=16)
 tl.rise("#outro-dis", 1.4, y=10)
-write_comp(cid, 4.4, body, tl)
+write_comp(cid, 5.21, body, tl)
 
 # CHROME: progress bar over s1..s7
 first = SCENES[1][1]
@@ -393,6 +393,7 @@ subs = "\n".join(
     f'data-duration="{d}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>'
     for sid, st, d in SCENES
 )
+subs += '\n      <audio id="vo" src="assets/voiceover.mp3" data-start="0" data-duration="50.05" data-track-index="3" data-has-audio="true" data-volume="1"></audio>'
 subs += (f'\n      <div id="chrome" data-composition-id="chrome" data-composition-src="compositions/chrome.html" data-start="{first}" '
          f'data-duration="{chrome_dur}" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>')
 variables = json.dumps([
