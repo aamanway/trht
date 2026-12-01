@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мои финансы</title>
+<style>
+:root{
+  --bg:#f5f4f0; --panel:#ffffff; --ink:#1c1b19; --muted:#6d6a63; --line:#e3e0d8;
+  --accent:#2f5d50; --accent-ink:#fff; --red:#b3261e; --red-bg:#fbe9e7;
+  --amber:#8a5a00; --amber-bg:#fdf1d8; --green:#256b3a; --green-bg:#e3f2e6;
+  --blue:#2b4f8a; --blue-bg:#e5ecf8; --gray-bg:#efede8;
+  --radius:12px; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141412; --panel:#1d1d1a; --ink:#ecebe6; --muted:#9c998f; --line:#2f2e2a;
+    --accent:#6fb59f; --accent-ink:#0e1a16; --red:#ff8a80; --red-bg:#3a1d1a;
+    --amber:#f2c26b; --amber-bg:#3a2e14; --green:#8fd49f; --green-bg:#1a3221;
+    --blue:#9dbbf0; --blue-bg:#1b2639; --gray-bg:#262622; --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}
+h1 small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel);padding:8px 14px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn.danger{color:var(--red)}
+.btn.sm{padding:4px 10px;font-size:13px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.card .lbl{font-size:13px;color:var(--muted)}
+.card .val{font-size:22px;font-weight:650;margin-top:4px;font-variant-numeric:tabular-nums;word-break:break-word}
+.card .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.val.neg{color:var(--red)} .val.pos{color:var(--green)}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.upcoming{padding:14px 16px;margin-bottom:20px}
+.upcoming h2,.list-head h2{font-size:15px;margin:0 0 8px}
+.up-item{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);cursor:pointer}
+.up-item:first-of-type{border-top:0}
+.up-item .when{font-size:13px;color:var(--muted);white-space:nowrap}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.seg{display:flex;background:var(--gray-bg);border-radius:9px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:5px 11px;border-radius:7px;cursor:pointer;font-size:14px;color:var(--muted)}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.toolbar input[type=search],.toolbar select{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:6px 10px}
+.toolbar input[type=search]{flex:1;min-width:160px}
+
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:14px 16px;border-top:1px solid var(--line);cursor:pointer}
+.row:first-child{border-top:0}
+.row:hover{background:color-mix(in srgb,var(--gray-bg) 50%,transparent)}
+.row .t{font-weight:600}
+.row .meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.row .amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.row .amt small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.bar{grid-column:1/-1;height:5px;background:var(--gray-bg);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;font-weight:600;white-space:nowrap}
+.s-active{background:var(--blue-bg);color:var(--blue)}
+.s-overdue{background:var(--red-bg);color:var(--red)}
+.s-soon{background:var(--amber-bg);color:var(--amber)}
+.s-closed{background:var(--green-bg);color:var(--green)}
+.s-paused{background:var(--gray-bg);color:var(--muted)}
+.k-tag{background:var(--gray-bg);color:var(--muted)}
+
+/* dialog */
+dialog{border:0;border-radius:16px;padding:0;background:var(--panel);color:var(--ink);width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 32px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1}
+.dlg-head h3{margin:0;font-size:17px}
+.dlg-body{padding:16px 20px}
+.dlg-foot{display:flex;justify-content:space-between;gap:8px;padding:14px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.x{border:0;background:transparent;font-size:22px;line-height:1;cursor:pointer;color:var(--muted);padding:4px 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .full{grid-column:1/-1}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+label.f input,label.f select,label.f textarea{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;color:var(--ink);font-size:15px;width:100%}
+label.f textarea{min-height:70px;resize:vertical}
+.sec{margin-top:22px}
+.sec h4{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.li:first-of-type{border-top:0}
+.li .r{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.li .n{overflow:hidden;text-overflow:ellipsis;word-break:break-all}
+.inline{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.inline input{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 9px;min-width:0}
+.drop{border:1.5px dashed var(--line);border-radius:10px;padding:14px;text-align:center;color:var(--muted);font-size:14px;margin-top:8px;cursor:pointer}
+.drop.over{border-color:var(--accent);color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:9px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99}
+.toast.show{opacity:1}
+.hint{font-size:12px;color:var(--muted);margin-top:24px;text-align:center}
+
+@media (max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  .row .amt{text-align:left}
+  .cards{grid-template-columns:1fr 1fr;gap:8px}
+  .card{padding:12px}
+  .card .val{font-size:17px}
+  .up-item{flex-direction:column;gap:2px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Мои финансы<small>Кредиты, долги и обязательства</small></h1>
+    <div class="actions">
+      <button class="btn" id="exportBtn" title="Скачать резервную копию со всеми документами">Экспорт</button>
+      <button class="btn" id="importBtn">Импорт</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <button class="btn primary" id="addBtn">+ Добавить</button>
+    </div>
+  </header>
+
+  <section class="cards" id="cards"></section>
+
+  <section class="panel upcoming">
+    <h2>Ближайшие сроки и просрочки</h2>
+    <div id="upcoming"></div>
+  </section>
+
+  <section class="panel">
+    <div class="toolbar">
+      <div class="seg" id="kindSeg">
+        <button data-v="all" class="on">Все</button>
+        <button data-v="loan">Кредиты</button>
+        <button data-v="debt">Я должен</button>
+        <button data-v="receivable">Мне должны</button>
+      </div>
+      <select id="statusFilter" aria-label="Статус">
+        <option value="open">Открытые</option>
+        <option value="all">Все статусы</option>
+        <option value="overdue">Просроченные</option>
+        <option value="active">Активные</option>
+        <option value="paused">На паузе</option>
+        <option value="closed">Закрытые</option>
+      </select>
+      <select id="sortSel" aria-label="Сортировка">
+        <option value="due">По сроку</option>
+        <option value="amount">По остатку</option>
+        <option value="name">По названию</option>
+        <option value="created">Новые сверху</option>
+      </select>
+      <input type="search" id="q" placeholder="Поиск по названию, кредитору, заметкам">
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <p class="hint">Все данные и документы хранятся только в этом браузере (IndexedDB). Регулярно делайте «Экспорт» для резервной копии.</p>
+</div>
+
+<!-- Edit / detail dialog -->
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <div class="dlg-head">
+      <h3 id="dlgTitle">Новое обязательство</h3>
+      <button type="button" class="x" data-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="dlg-body">
+      <div class="grid">
+        <label class="f">Тип
+          <select name="kind">
+            <option value="loan">Кредит (банк, МФО, рассрочка)</option>
+            <option value="debt">Я должен (частный долг)</option>
+            <option value="receivable">Мне должны</option>
+          </select>
+        </label>
+        <label class="f">Статус
+          <select name="status">
+            <option value="active">Активно</option>
+            <option value="paused">На паузе</option>
+            <option value="closed">Закрыто / погашено</option>
+          </select>
+        </label>
+        <label class="f full">Название *
+          <input name="title" required placeholder="Напр.: Ипотека, Kaspi рассрочка, долг Ерлану">
+        </label>
+        <label class="f">Кредитор / должник
+          <input name="counterparty" placeholder="Банк или имя человека">
+        </label>
+        <label class="f">Валюта
+          <select name="currency">
+            <option>KZT</option><option>RUB</option><option>USD</option><option>EUR</option><option>UZS</option><option>KGS</option>
+          </select>
+        </label>
+        <label class="f">Сумма обязательства *
+          <input name="principal" type="number" step="0.01" min="0" required inputmode="decimal">
+        </label>
+        <label class="f">Уже выплачено до учёта
+          <input name="paidBefore" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0">
+        </label>
+        <label class="f">Ставка, % годовых
+          <input name="rate" type="number" step="0.01" min="0" inputmode="decimal">
+        </label>
+        <label class="f">Ежемесячный платёж
+          <input name="monthly" type="number" step="0.01" min="0" inputmode="decimal">
+        </label>
+        <label class="f">Дата следующего платежа
+          <input name="nextPayment" type="date">
+        </label>
+        <label class="f">Дедлайн (полное погашение)
+          <input name="deadline" type="date">
+        </label>
+        <label class="f">Дата начала
+          <input name="startDate" type="date">
+        </label>
+        <label class="f">День платежа каждого месяца
+          <input name="payDay" type="number" min="1" max="31" placeholder="напр. 15">
+        </label>
+        <label class="f full">Заметки
+          <textarea name="notes" placeholder="Условия, номер договора, контакты, штрафы…"></textarea>
+        </label>
+      </div>
+
+      <div id="extra" hidden>
+        <div class="sec">
+          <h4>Платежи <span id="payTotal" class="tag k-tag"></span></h4>
+          <div id="payments"></div>
+          <div class="inline">
+            <input type="date" id="payDate" aria-label="Дата платежа">
+            <input type="number" id="payAmount" step="0.01" min="0" placeholder="Сумма" inputmode="decimal" style="width:120px" aria-label="Сумма">
+            <input type="text" id="payNote" placeholder="Комментарий" style="flex:1" aria-label="Комментарий">
+            <button type="button" class="btn sm primary" id="payAdd">Внести платёж</button>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h4>Документы</h4>
+          <div id="docs"></div>
+          <div class="drop" id="drop">Перетащите файлы сюда или нажмите, чтобы выбрать<br><small>договор, график платежей, квитанции, расписки</small></div>
+          <input type="file" id="docInput" multiple hidden>
+        </div>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn danger" id="delBtn" hidden>Удалить</button>
+      <span style="flex:1"></span>
+      <button type="button" class="btn" data-close>Отмена</button>
+      <button type="submit" class="btn primary" value="save">Сохранить</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- storage (IndexedDB) ---------- */
+const DB_NAME = 'money-manager', DB_VER = 1;
+let db;
+function openDB(){
+  return new Promise((res, rej) => {
+    const r = indexedDB.open(DB_NAME, DB_VER);
+    r.onupgradeneeded = () => {
+      const d = r.result;
+      if (!d.objectStoreNames.contains('items')) d.createObjectStore('items', {keyPath:'id'});
+      if (!d.objectStoreNames.contains('files')) d.createObjectStore('files', {keyPath:'id'});
+    };
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+function tx(store, mode, fn){
+  return new Promise((res, rej) => {
+    const t = db.transaction(store, mode), s = t.objectStore(store);
+    const out = fn(s);
+    t.oncomplete = () => res(out && 'result' in out ? out.result : out);
+    t.onerror = () => rej(t.error);
+    t.onabort = () => rej(t.error);
+  });
+}
+const getAll = store => tx(store, 'readonly', s => s.getAll());
+const put = (store, v) => tx(store, 'readwrite', s => s.put(v));
+const del = (store, id) => tx(store, 'readwrite', s => s.delete(id));
+const getOne = (store, id) => tx(store, 'readonly', s => s.get(id));
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : 0; };
+const SYM = {KZT:'₸', RUB:'₽', USD:'$', EUR:'€', UZS:'сум', KGS:'сом'};
+function money(v, cur='KZT'){
+  const s = new Intl.NumberFormat('ru-RU', {maximumFractionDigits:2}).format(Math.round(v*100)/100);
+  return `${s} ${SYM[cur] || cur}`;
+}
+function todayISO(){ const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
+function daysTo(iso){
+  if (!iso) return null;
+  const a = new Date(todayISO() + 'T00:00:00'), b = new Date(iso + 'T00:00:00');
+  return Math.round((b - a) / 86400000);
+}
+function fmtDate(iso){ return iso ? new Date(iso + 'T00:00:00').toLocaleDateString('ru-RU', {day:'numeric', month:'short', year:'numeric'}) : '—'; }
+function plural(n, a, b, c){ n = Math.abs(n) % 100; const m = n % 10; if (n > 10 && n < 20) return c; if (m > 1 && m < 5) return b; if (m === 1) return a; return c; }
+function relDays(d){
+  if (d === 0) return 'сегодня';
+  if (d === 1) return 'завтра';
+  if (d < 0) return `просрочено на ${-d} ${plural(-d,'день','дня','дней')}`;
+  return `через ${d} ${plural(d,'день','дня','дней')}`;
+}
+function fmtSize(b){ return b < 1024 ? b + ' Б' : b < 1048576 ? (b/1024).toFixed(0) + ' КБ' : (b/1048576).toFixed(1) + ' МБ'; }
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2200); }
+
+const KIND = {loan:'Кредит', debt:'Я должен', receivable:'Мне должны'};
+
+/* ---------- domain ---------- */
+function paid(it){ return num(it.paidBefore) + (it.payments || []).reduce((s, p) => s + num(p.amount), 0); }
+function remaining(it){ return Math.max(0, num(it.principal) - paid(it)); }
+// next relevant date: next payment, else deadline
+function dueDate(it){
+  if (it.status === 'closed') return null;
+  const c = [it.nextPayment, it.deadline].filter(Boolean).sort();
+  return c[0] || null;
+}
+function state(it){
+  if (it.status === 'closed') return {k:'closed', t:'Закрыто'};
+  if (it.status === 'paused') return {k:'paused', t:'На паузе'};
+  const d = daysTo(dueDate(it));
+  if (d !== null && d < 0) return {k:'overdue', t:'Просрочено'};
+  if (d !== null && d <= 7) return {k:'soon', t:'Скоро срок'};
+  return {k:'active', t:'Активно'};
+}
+// advance next payment date by one month after a payment if a pay day is set
+function advanceNext(it, payDate){
+  if (!it.payDay) return;
+  // a payment made up to 15 days before the due date counts toward that installment
+  if (it.nextPayment && (new Date(it.nextPayment) - new Date(payDate)) / 86400000 > 15) return;
+  const base = new Date((it.nextPayment || payDate) + 'T00:00:00');
+  const y = base.getFullYear(), m = base.getMonth() + 1;
+  const day = Math.min(+it.payDay, new Date(y, m + 1, 0).getDate());
+  const d = new Date(y, m, day);
+  it.nextPayment = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  if (it.deadline && it.nextPayment > it.deadline) it.nextPayment = it.deadline;
+}
+
+/* ---------- state ---------- */
+let items = [];
+let filter = {kind:'all', status:'open', sort:'due', q:''};
+let editing = null; // current item in dialog (copy)
+
+async function load(){ items = await getAll('items'); render(); }
+
+/* ---------- render ---------- */
+function render(){ renderCards(); renderUpcoming(); renderList(); }
+
+function renderCards(){
+  const open = items.filter(i => i.status !== 'closed');
+  const byCur = {};
+  for (const i of open){
+    const c = i.currency || 'KZT';
+    byCur[c] ??= {owe:0, owed:0, monthly:0, loans:0, debts:0};
+    const r = remaining(i);
+    if (i.kind === 'receivable') byCur[c].owed += r;
+    else { byCur[c].owe += r; byCur[c].monthly += num(i.monthly); i.kind === 'loan' ? byCur[c].loans++ : byCur[c].debts++; }
+  }
+  const curs = Object.keys(byCur);
+  if (!curs.length) curs.push('KZT'), byCur.KZT = {owe:0, owed:0, monthly:0, loans:0, debts:0};
+  const join = f => curs.map(c => money(f(byCur[c]), c)).join('<br>');
+  const overdue = open.filter(i => state(i).k === 'overdue').length;
+  const nLoans = open.filter(i => i.kind === 'loan').length, nDebts = open.filter(i => i.kind === 'debt').length;
+  const nRec = open.filter(i => i.kind === 'receivable').length;
+  const net = c => byCur[c].owed - byCur[c].owe;
+  $('#cards').innerHTML = `
+    <div class="card"><div class="lbl">Я должен всего</div><div class="val neg">${join(b => b.owe)}</div><div class="sub">${nLoans} ${plural(nLoans,'кредит','кредита','кредитов')}, ${nDebts} ${plural(nDebts,'долг','долга','долгов')}</div></div>
+    <div class="card"><div class="lbl">Мне должны</div><div class="val pos">${join(b => b.owed)}</div><div class="sub">${nRec} ${plural(nRec,'должник','должника','должников')}</div></div>
+    <div class="card"><div class="lbl">Платежи в месяц</div><div class="val">${join(b => b.monthly)}</div><div class="sub">по активным обязательствам</div></div>
+    <div class="card"><div class="lbl">Чистая позиция</div><div class="val">${curs.map(c => `<span class="${net(c) < 0 ? 'neg' : 'pos'}" style="color:var(--${net(c) < 0 ? 'red' : 'green'})">${money(net(c), c)}</span>`).join('<br>')}</div><div class="sub">${overdue ? `<span class="tag s-overdue">${overdue} просрочено</span>` : 'просрочек нет'}</div></div>`;
+}
+
+function renderUpcoming(){
+  const list = items
+    .filter(i => i.status === 'active' && dueDate(i))
+    .map(i => ({i, d: daysTo(dueDate(i))}))
+    .filter(x => x.d <= 30)
+    .sort((a, b) => a.d - b.d)
+    .slice(0, 8);
+  $('#upcoming').innerHTML = list.length ? list.map(({i, d}) => {
+    const s = state(i);
+    const amt = num(i.monthly) && i.nextPayment === dueDate(i) ? Math.min(num(i.monthly), remaining(i)) : remaining(i);
+    return `<div class="up-item" data-id="${i.id}">
+      <div><span class="tag s-${s.k}">${esc(relDays(d))}</span> ${esc(i.title)} <span style="color:var(--muted);font-size:13px">· ${i.kind === 'receivable' ? 'получить' : 'оплатить'}</span></div>
+      <div class="when">${money(amt, i.currency)} · ${fmtDate(dueDate(i))}</div></div>`;
+  }).join('') : '<div class="empty">На ближайшие 30 дней сроков нет 🎉</div>';
+}
+
+function renderList(){
+  const q = filter.q.trim().toLowerCase();
+  let list = items.filter(i => {
+    if (filter.kind !== 'all' && i.kind !== filter.kind) return false;
+    const s = state(i).k;
+    if (filter.status === 'open' && s === 'closed') return false;
+    if (filter.status === 'active' && !['active','soon'].includes(s)) return false;
+    if (!['open','all','active'].includes(filter.status) && s !== filter.status) return false;
+    if (q && ![i.title, i.counterparty, i.notes].join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const sorters = {
+    due: (a, b) => (dueDate(a) || '9999') .localeCompare(dueDate(b) || '9999'),
+    amount: (a, b) => remaining(b) - remaining(a),
+    name: (a, b) => a.title.localeCompare(b.title, 'ru'),
+    created: (a, b) => (b.createdAt || 0) - (a.createdAt || 0),
+  };
+  list.sort(sorters[filter.sort]);
+  if (!list.length){
+    $('#list').innerHTML = `<div class="row" style="cursor:default"><div class="empty">${items.length ? 'Ничего не найдено по фильтрам.' : 'Пока пусто. Нажмите «+ Добавить», чтобы внести первый кредит или долг.'}</div></div>`;
+    return;
+  }
+  $('#list').innerHTML = list.map(i => {
+    const s = state(i), r = remaining(i), p = num(i.principal);
+    const pct = p ? Math.min(100, (paid(i) / p) * 100) : 0;
+    const dd = dueDate(i);
+    return `<div class="row" data-id="${i.id}" tabindex="0">
+      <div>
+        <div class="t">${esc(i.title)}</div>
+        <div class="meta">
+          <span class="tag s-${s.k}">${s.t}</span>
+          <span class="tag k-tag">${KIND[i.kind]}</span>
+          ${i.counterparty ? `<span>${esc(i.counterparty)}</span>` : ''}
+          ${dd ? `<span>Срок: ${fmtDate(dd)} (${relDays(daysTo(dd))})</span>` : ''}
+          ${i.rate ? `<span>${i.rate}%</span>` : ''}
+          ${(i.docs || []).length ? `<span>📎 ${i.docs.length}</span>` : ''}
+        </div>
+      </div>
+      <div class="amt">${money(r, i.currency)}<small>из ${money(p, i.currency)}${num(i.monthly) ? ` · ${money(num(i.monthly), i.currency)}/мес` : ''}</small></div>
+      <div class="bar" title="Выплачено ${pct.toFixed(0)}%"><i style="width:${pct}%"></i></div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- dialog ---------- */
+const dlg = $('#dlg'), form = $('#form');
+
+function openDialog(item){
+  editing = item ? structuredClone(item) : {id:null, kind:'loan', status:'active', currency: lastCurrency(), payments:[], docs:[]};
+  $('#dlgTitle').textContent = item ? item.title : 'Новое обязательство';
+  for (const el of form.elements){
+    if (!el.name) continue;
+    el.value = editing[el.name] ?? '';
+  }
+  $('#extra').hidden = !item;
+  $('#delBtn').hidden = !item;
+  $('#payDate').value = todayISO();
+  $('#payAmount').value = editing.monthly || '';
+  $('#payNote').value = '';
+  renderPayments(); renderDocs();
+  dlg.showModal();
+  if (!item) form.elements.title.focus();
+}
+function lastCurrency(){ const s = [...items].sort((a,b) => (b.createdAt||0)-(a.createdAt||0))[0]; return s?.currency || 'KZT'; }
+
+function readForm(){
+  const f = form.elements;
+  for (const k of ['kind','status','title','counterparty','currency','nextPayment','deadline','startDate','notes']) editing[k] = f[k].value.trim();
+  for (const k of ['principal','paidBefore','rate','monthly']) editing[k] = f[k].value === '' ? '' : num(f[k].value);
+  editing.payDay = f.payDay.value ? Math.min(31, Math.max(1, parseInt(f.payDay.value))) : '';
+}
+
+async function saveEditing(){
+  readForm();
+  if (!editing.title) { form.elements.title.focus(); return null; }
+  const isNew = !editing.id;
+  if (isNew){ editing.id = uid(); editing.createdAt = Date.now(); }
+  editing.updatedAt = Date.now();
+  await put('items', editing);
+  await load();
+  return isNew;
+}
+
+function renderPayments(){
+  const ps = [...(editing.payments || [])].sort((a,b) => b.date.localeCompare(a.date));
+  const cur = editing.currency || 'KZT';
+  $('#payTotal').textContent = editing.id ? `выплачено ${money(paid(editing), cur)} · остаток ${money(remaining(editing), cur)}` : '';
+  $('#payments').innerHTML = ps.length ? ps.map(p => `
+    <div class="li"><div class="n">${fmtDate(p.date)} — <b>${money(num(p.amount), cur)}</b>${p.note ? ` · <span style="color:var(--muted)">${esc(p.note)}</span>` : ''}</div>
+    <div class="r"><button type="button" class="btn sm danger" data-delpay="${p.id}">Удалить</button></div></div>`).join('')
+    : '<div class="empty">Платежей пока нет.</div>';
+}
+
+function renderDocs(){
+  const ds = editing.docs || [];
+  $('#docs').innerHTML = ds.length ? ds.map(d => `
+    <div class="li"><div class="n">📄 ${esc(d.name)} <span style="color:var(--muted);font-size:12px">${fmtSize(d.size)} · ${new Date(d.addedAt).toLocaleDateString('ru-RU')}</span></div>
+    <div class="r"><button type="button" class="btn sm" data-open="${d.id}">Открыть</button><button type="button" class="btn sm" data-dl="${d.id}">Скачать</button><button type="button" class="btn sm danger" data-deldoc="${d.id}">×</button></div></div>`).join('')
+    : '<div class="empty">Документов нет.</div>';
+}
+
+async function persistQuiet(){ // save item without closing (payments/docs)
+  readForm();
+  editing.updatedAt = Date.now();
+  await put('items', editing);
+  await load();
+}
+
+async function addFiles(files){
+  if (!files?.length) return;
+  for (const file of files){
+    const id = uid();
+    await put('files', {id, blob: file, name: file.name, type: file.type});
+    editing.docs.push({id, name: file.name, type: file.type, size: file.size, addedAt: Date.now()});
+  }
+  await persistQuiet();
+  renderDocs();
+  toast(files.length > 1 ? `Добавлено файлов: ${files.length}` : 'Файл добавлен');
+}
+
+async function fileURL(id){
+  const f = await getOne('files', id);
+  if (!f) { toast('Файл не найден'); return null; }
+  return {url: URL.createObjectURL(f.blob), name: f.name};
+}
+
+/* ---------- events ---------- */
+$('#addBtn').onclick = () => openDialog(null);
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+dlg.querySelectorAll('[data-close]').forEach(b => b.onclick = () => dlg.close());
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const isNew = await saveEditing();
+  if (isNew === null) return;
+  if (isNew){
+    toast('Сохранено. Теперь можно внести платежи и документы');
+    openDialog(items.find(i => i.id === editing.id));
+  } else { dlg.close(); toast('Сохранено'); }
+});
+
+$('#delBtn').onclick = async () => {
+  if (!confirm(`Удалить «${editing.title}» вместе с документами?`)) return;
+  for (const d of editing.docs || []) await del('files', d.id);
+  await del('items', editing.id);
+  dlg.close(); await load(); toast('Удалено');
+};
+
+$('#payAdd').onclick = async () => {
+  const amount = num($('#payAmount').value), date = $('#payDate').value || todayISO();
+  if (amount <= 0) { $('#payAmount').focus(); return; }
+  editing.payments.push({id: uid(), date, amount, note: $('#payNote').value.trim()});
+  advanceNext(editing, date);
+  form.elements.nextPayment.value = editing.nextPayment || '';
+  if (remaining(editing) <= 0 && editing.status !== 'closed' && confirm('Остаток погашен. Отметить как закрытое?')){
+    editing.status = 'closed'; form.elements.status.value = 'closed';
+  }
+  await persistQuiet();
+  $('#payNote').value = '';
+  renderPayments(); toast('Платёж внесён');
+};
+
+dlg.addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.delpay){
+    if (!confirm('Удалить платёж?')) return;
+    editing.payments = editing.payments.filter(p => p.id !== t.dataset.delpay);
+    await persistQuiet(); renderPayments();
+  } else if (t.dataset.deldoc){
+    const d = editing.docs.find(x => x.id === t.dataset.deldoc);
+    if (!confirm(`Удалить документ «${d?.name}»?`)) return;
+    await del('files', t.dataset.deldoc);
+    editing.docs = editing.docs.filter(x => x.id !== t.dataset.deldoc);
+    await persistQuiet(); renderDocs();
+  } else if (t.dataset.open){
+    const f = await fileURL(t.dataset.open); if (f) window.open(f.url, '_blank');
+  } else if (t.dataset.dl){
+    const f = await fileURL(t.dataset.dl); if (!f) return;
+    const a = document.createElement('a'); a.href = f.url; a.download = f.name; a.click();
+    setTimeout(() => URL.revokeObjectURL(f.url), 5000);
+  }
+});
+
+const drop = $('#drop'), docInput = $('#docInput');
+drop.onclick = () => docInput.click();
+docInput.onchange = () => { addFiles([...docInput.files]); docInput.value = ''; };
+['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => addFiles([...e.dataTransfer.files]));
+
+function openById(id){ const it = items.find(i => i.id === id); if (it) openDialog(it); }
+$('#list').addEventListener('click', e => { const r = e.target.closest('[data-id]'); if (r) openById(r.dataset.id); });
+$('#list').addEventListener('keydown', e => { if (e.key === 'Enter'){ const r = e.target.closest('[data-id]'); if (r) openById(r.dataset.id); } });
+$('#upcoming').addEventListener('click', e => { const r = e.target.closest('[data-id]'); if (r) openById(r.dataset.id); });
+
+$('#kindSeg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $('#kindSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  filter.kind = b.dataset.v; renderList();
+});
+$('#statusFilter').onchange = e => { filter.status = e.target.value; renderList(); };
+$('#sortSel').onchange = e => { filter.sort = e.target.value; renderList(); };
+$('#q').oninput = e => { filter.q = e.target.value; renderList(); };
+
+/* ---------- backup ---------- */
+const blobToB64 = b => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); });
+async function b64ToBlob(dataUrl){ return (await fetch(dataUrl)).blob(); }
+
+$('#exportBtn').onclick = async () => {
+  const files = await getAll('files');
+  const out = {app:'money-manager', version:1, exportedAt:new Date().toISOString(), items,
+    files: await Promise.all(files.map(async f => ({id:f.id, name:f.name, type:f.type, data: await blobToB64(f.blob)})))};
+  const blob = new Blob([JSON.stringify(out)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `finances-backup-${todayISO()}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  toast('Резервная копия скачана');
+};
+$('#importBtn').onclick = () => $('#importFile').click();
+$('#importFile').onchange = async e => {
+  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (data.app !== 'money-manager' || !Array.isArray(data.items)) throw new Error('format');
+    const replace = confirm('Заменить текущие данные данными из файла?\n\nОК — заменить всё\nОтмена — добавить/обновить, сохранив текущие');
+    if (replace){ await tx('items','readwrite', s => s.clear()); await tx('files','readwrite', s => s.clear()); }
+    for (const f of data.files || []) await put('files', {id:f.id, name:f.name, type:f.type, blob: await b64ToBlob(f.data)});
+    for (const it of data.items) await put('items', it);
+    await load(); toast(`Импортировано: ${data.items.length}`);
+  } catch (err){ alert('Не удалось прочитать файл резервной копии.'); }
+};
+
+/* ---------- init ---------- */
+openDB().then(d => { db = d; return load(); }).catch(() => {
+  document.querySelector('.wrap').insertAdjacentHTML('afterbegin', '<p style="color:var(--red)">Браузер не дал доступ к хранилищу (IndexedDB). Откройте страницу в обычном, не приватном окне.</p>');
+});
+if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
+})();
+</script>
+</body>
+</html>
