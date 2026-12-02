@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'app.perviyhod'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'app.perviyhod'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        release {
+            // Ключ подписи берётся из переменных окружения; без них сборка подписывается debug-ключом.
+            if (System.getenv('PH_KEYSTORE')) {
+                storeFile file(System.getenv('PH_KEYSTORE'))
+                storePassword System.getenv('PH_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('PH_KEY_ALIAS')
+                keyPassword System.getenv('PH_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig System.getenv('PH_KEYSTORE') ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
