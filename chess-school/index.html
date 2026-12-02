@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Первый ход</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#2E6A47">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Первый ход">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&text=%E2%99%94%E2%99%95%E2%99%96%E2%99%97%E2%99%98%E2%99%99%E2%99%9A%E2%99%9B%E2%99%9C%E2%99%9D%E2%99%9E%E2%99%9F&display=block">
+<style>
+/* Layout: одна колонка до 560px; доска — главный экран; нижняя панель вкладок как у мобильного приложения. */
+:root {
+  --bg: #F3F5F0;
+  --surface: #FFFFFF;
+  --ink: #17211B;
+  --muted: #5A685F;
+  --line: #D9E0D6;
+  --accent: #2E6A47;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E0ECE3;
+  --sq-light: #E5E8D4;
+  --sq-dark: #6C9470;
+  --coord-light: #4F7653;
+  --coord-dark: #EEF1E2;
+  --sel: rgba(242, 196, 64, .72);
+  --last: rgba(242, 208, 82, .42);
+  --dot: rgba(22, 44, 28, .30);
+  --good: #23784A;
+  --bad: #B3402D;
+  --star: #D99A00;
+  --shadow: 0 1px 2px rgba(23, 33, 27, .06), 0 6px 20px rgba(23, 33, 27, .06);
+  --f-display: 'Unbounded', 'Golos Text', system-ui, sans-serif;
+  --f-body: 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  --f-piece: 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'DejaVu Sans', 'Apple Symbols', serif;
+  --tabbar: 64px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1512; --surface: #18201B; --ink: #E6ECE7; --muted: #98A69D; --line: #29332D;
+    --accent: #6DBA8A; --accent-ink: #0C1A11; --accent-soft: #1F3328;
+    --sq-light: #C9CDB7; --sq-dark: #557A59; --coord-light: #3F6343; --coord-dark: #DDE2CF;
+    --dot: rgba(10, 24, 14, .38); --good: #6DBA8A; --bad: #F08A72; --star: #F2B630;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1512; --surface: #18201B; --ink: #E6ECE7; --muted: #98A69D; --line: #29332D;
+  --accent: #6DBA8A; --accent-ink: #0C1A11; --accent-soft: #1F3328;
+  --sq-light: #C9CDB7; --sq-dark: #557A59; --coord-light: #3F6343; --coord-dark: #DDE2CF;
+  --dot: rgba(10, 24, 14, .38); --good: #6DBA8A; --bad: #F08A72; --star: #F2B630;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 16px/1.5 var(--f-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.app {
+  max-width: 560px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 12px calc(var(--tabbar) + 24px + env(safe-area-inset-bottom, 0px));
+}
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 8px 16px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: var(--accent-ink);
+  display: grid; place-items: center; font: 22px/1 var(--f-piece); }
+.brand h1 { margin: 0; font: 700 19px/1.1 var(--f-display); letter-spacing: -.01em; }
+.brand small { display: block; color: var(--muted); font-size: 12px; }
+
+h2 { font: 700 22px/1.2 var(--f-display); margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+h3 { font: 600 17px/1.3 var(--f-body); margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.muted { color: var(--muted); }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* Вкладки */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  background: var(--surface); border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px));
+}
+.tabbar nav { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); height: var(--tabbar); }
+.tab { border: 0; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.tab .ic { font: 24px/1 var(--f-piece); }
+.tab[aria-current="page"] { color: var(--accent); }
+
+/* Кнопки */
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 10px 14px; min-height: 44px;
+  font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.ghost { background: transparent; }
+.btn:disabled { opacity: .45; cursor: default; }
+.back { align-self: flex-start; border: 0; background: none; padding: 8px 0; color: var(--accent); font-weight: 600; cursor: pointer; min-height: 40px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: none; padding: 8px 12px; min-height: 40px; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); }
+
+/* Список уроков */
+.progress { display: flex; flex-direction: column; gap: 8px; }
+.bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .4s; }
+.section-title { margin-top: 10px; }
+.lessons { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.lesson-item { width: 100%; text-align: left; display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center;
+  border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 10px 12px; cursor: pointer; }
+.lesson-item .glyph { width: 44px; height: 44px; border-radius: 10px; background: var(--accent-soft); display: grid; place-items: center;
+  font: 26px/1 var(--f-piece); color: var(--ink); }
+.lesson-item .t { min-width: 0; }
+.lesson-item .t b { display: block; font-weight: 600; }
+.lesson-item .t span { display: block; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.check { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 14px; font-weight: 700; }
+.done .check { background: var(--good); border-color: var(--good); color: var(--surface); }
+
+/* Задачи */
+.puzzle-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.pz { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 12px 10px; cursor: pointer; text-align: left;
+  display: flex; flex-direction: column; gap: 2px; min-height: 76px; }
+.pz b { font: 700 18px/1.1 var(--f-display); }
+.pz span { font-size: 12px; color: var(--muted); }
+.pz.done { border-color: var(--good); }
+.pz.done span { color: var(--good); font-weight: 600; }
+
+/* Урок */
+.lesson-text p { margin: 0 0 10px; max-width: 65ch; }
+.lesson-text p:last-child { margin-bottom: 0; }
+.lesson-text b { font-weight: 600; }
+.task { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow); }
+.task-head { display: flex; gap: 10px; align-items: flex-start; }
+.task-head .ico { flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+.note { min-height: 24px; font-weight: 500; font-size: 15px; }
+.note.good { color: var(--good); }
+.note.bad { color: var(--bad); }
+.values { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 4px 0 10px; }
+.values div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; text-align: center; padding: 6px 2px; }
+.values .g { font: 26px/1.1 var(--f-piece); display: block; }
+.values b { font: 500 14px/1 var(--f-mono); }
+
+/* Доска */
+.board-wrap { position: relative; width: 100%; max-width: 100%; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; width: 100%; max-width: 100%; container-type: inline-size;
+  border-radius: 8px; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.sq { position: relative; border: 0; padding: 0; margin: 0; display: grid; place-items: center; cursor: pointer; aspect-ratio: 1; min-width: 0; }
+.sq.l { background-color: var(--sq-light); }
+.sq.d { background-color: var(--sq-dark); }
+.sq.last { background-image: linear-gradient(var(--last), var(--last)); }
+.sq.sel { background-image: linear-gradient(var(--sel), var(--sel)); }
+.sq.hint { box-shadow: inset 0 0 0 .9cqw var(--star); }
+.sq.check { background-image: radial-gradient(circle, rgba(214, 52, 34, .95) 0, rgba(214, 52, 34, .55) 40%, rgba(214, 52, 34, 0) 72%); }
+.sq.target { animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: inset 0 0 0 1.1cqw var(--star); } }
+.sq.flash-good { box-shadow: inset 0 0 0 1.1cqw var(--good); }
+.sq.flash-bad { box-shadow: inset 0 0 0 1.1cqw var(--bad); }
+.pc { font: 10.4cqw/1 var(--f-piece); pointer-events: none; position: relative; z-index: 1; transform: translateY(-2%); }
+.pc.w { color: #FBFCF7; -webkit-text-stroke: .42cqw #1C211D; paint-order: stroke fill; }
+.pc.b { color: #1C211D; -webkit-text-stroke: .1cqw #1C211D; }
+.sq.mv::after { content: ''; position: absolute; width: 30%; height: 30%; border-radius: 50%; background: var(--dot); z-index: 2; }
+.sq.cap::after { content: ''; position: absolute; inset: 4%; border-radius: 50%; border: 1.1cqw solid var(--dot); z-index: 2; }
+.sq.star::before { content: '★'; position: absolute; font-size: 6.6cqw; color: var(--star); z-index: 1;
+  text-shadow: 0 0 .5cqw rgba(0,0,0,.35); animation: twinkle 2.4s ease-in-out infinite; }
+@keyframes twinkle { 50% { transform: scale(1.12); } }
+.coord { position: absolute; font: 600 2.5cqw/1 var(--f-body); pointer-events: none; z-index: 1; }
+.coord.r { top: 5%; left: 6%; }
+.coord.f { bottom: 5%; right: 7%; }
+.sq.l .coord { color: var(--coord-light); }
+.sq.d .coord { color: var(--coord-dark); }
+.promo { position: absolute; inset: 0; background: rgba(12, 20, 15, .55); display: grid; place-items: center; z-index: 5; border-radius: 8px; }
+.promo-box { background: var(--surface); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; align-items: center; box-shadow: var(--shadow); }
+.promo-box .row { flex-wrap: nowrap; }
+.promo-box button { width: 56px; height: 56px; border-radius: 10px; border: 1px solid var(--line); background: var(--sq-light); cursor: pointer; display: grid; place-items: center; }
+.promo-box .pc { font-size: 40px; }
+
+/* Игра */
+.players { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; min-height: 28px; }
+.players .who { font-weight: 600; display: flex; gap: 6px; align-items: center; min-width: 0; }
+.dotc { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink); flex: none; }
+.dotc.w { background: #FBFCF7; } .dotc.b { background: #1C211D; border-color: var(--muted); }
+.captured { font: 18px/1 var(--f-piece); color: var(--muted); letter-spacing: -2px; white-space: nowrap; overflow: hidden; }
+.adv { font: 500 13px/1 var(--f-mono); color: var(--muted); margin-left: 4px; letter-spacing: 0; }
+.status-line { font-weight: 600; min-height: 24px; }
+.status-line.thinking { color: var(--muted); }
+.moves { font: 500 14px/1.7 var(--f-mono); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px;
+  max-height: 132px; overflow-y: auto; display: grid; grid-template-columns: 2.4em 1fr 1fr; column-gap: 8px; font-variant-numeric: tabular-nums; }
+.moves .n { color: var(--muted); }
+.moves .cur { background: var(--accent-soft); border-radius: 4px; padding: 0 4px; margin-left: -4px; }
+.moves:empty::before { content: 'Ходов пока нет. Белые начинают.'; grid-column: 1 / -1; font-family: var(--f-body); color: var(--muted); }
+.settings { display: flex; flex-direction: column; gap: 10px; }
+.settings label { font-size: 13px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 4px; }
+.result { background: var(--accent); color: var(--accent-ink); border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
+.result b { font: 700 17px/1.2 var(--f-display); }
+.result .btn { background: var(--accent-ink); color: var(--accent); border-color: transparent; }
+.controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.controls .btn { padding: 8px 4px; font-size: 13px; flex-direction: column; gap: 0; min-height: 52px; }
+.controls .btn span { font-size: 18px; line-height: 1.1; }
+.done-card { background: var(--accent-soft); border-radius: 14px; padding: 14px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.done-card b { font-weight: 700; }
+
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">♞&#xFE0E;</div>
+      <div><h1>Первый ход</h1><small>Шахматы с нуля</small></div>
+    </div>
+  </header>
+
+  <!-- Уроки -->
+  <section class="view stack" id="v-lessons" aria-labelledby="h-lessons">
+    <div class="progress">
+      <div class="row" style="justify-content:space-between">
+        <h2 id="h-lessons">Уроки</h2>
+        <span class="muted" id="lesson-count"></span>
+      </div>
+      <div class="bar"><i id="lesson-bar" style="width:0"></i></div>
+    </div>
+    <div id="lesson-groups" class="stack"></div>
+  </section>
+
+  <!-- Один урок -->
+  <section class="view stack" id="v-lesson" hidden>
+    <button class="back" type="button" data-go="lessons">← Все уроки</button>
+    <div class="stack" style="gap:6px">
+      <span class="eyebrow" id="ls-num"></span>
+      <h2 id="ls-title"></h2>
+    </div>
+    <div class="lesson-text" id="ls-text"></div>
+    <div class="task">
+      <div class="task-head"><div class="ico" aria-hidden="true">?</div><div id="ls-prompt"></div></div>
+      <div class="board-wrap" id="ls-board"></div>
+      <div class="note" id="ls-note" aria-live="polite"></div>
+      <div class="row">
+        <button class="btn" type="button" id="ls-reset">↺ Сначала</button>
+        <button class="btn" type="button" id="ls-hint">Подсказка</button>
+      </div>
+    </div>
+    <div class="done-card" id="ls-done" hidden>
+      <div><b>Урок пройден!</b><div class="muted" id="ls-done-sub"></div></div>
+      <button class="btn primary" type="button" id="ls-next">Следующий урок →</button>
+    </div>
+  </section>
+
+  <!-- Задачи -->
+  <section class="view stack" id="v-puzzles" hidden>
+    <div class="progress">
+      <div class="row" style="justify-content:space-between">
+        <h2>Мат в 1 ход</h2>
+        <span class="muted" id="pz-count"></span>
+      </div>
+      <div class="bar"><i id="pz-bar" style="width:0"></i></div>
+    </div>
+    <p class="muted" style="margin:0">Найди ход, после которого королю соперника некуда деться. Если ход не матует, позиция вернётся назад, и можно попробовать снова.</p>
+    <div class="puzzle-grid" id="pz-grid"></div>
+  </section>
+
+  <!-- Одна задача -->
+  <section class="view stack" id="v-puzzle" hidden>
+    <button class="back" type="button" data-go="puzzles">← Все задачи</button>
+    <div class="stack" style="gap:6px">
+      <span class="eyebrow" id="pz-num"></span>
+      <h2 id="pz-title"></h2>
+    </div>
+    <div class="task">
+      <div class="task-head"><div class="ico" aria-hidden="true">#</div><div id="pz-prompt"></div></div>
+      <div class="board-wrap" id="pz-board"></div>
+      <div class="note" id="pz-note" aria-live="polite"></div>
+      <div class="row">
+        <button class="btn" type="button" id="pz-hint">Подсказка</button>
+        <button class="btn" type="button" id="pz-show">Показать решение</button>
+      </div>
+    </div>
+    <div class="done-card" id="pz-done" hidden>
+      <div><b>Мат!</b><div class="muted" id="pz-done-sub"></div></div>
+      <button class="btn primary" type="button" id="pz-next">Следующая →</button>
+    </div>
+  </section>
+
+  <!-- Игра -->
+  <section class="view stack" id="v-play" hidden>
+    <div class="row" style="justify-content:space-between">
+      <h2>Партия с компьютером</h2>
+    </div>
+    <div class="settings">
+      <div class="row" style="gap:12px; align-items:flex-end">
+        <div>
+          <label id="lbl-level">Соперник</label>
+          <div class="seg" role="group" aria-labelledby="lbl-level" id="seg-level">
+            <button type="button" data-level="1">Новичок</button>
+            <button type="button" data-level="2">Любитель</button>
+            <button type="button" data-level="3">Разрядник</button>
+          </div>
+        </div>
+        <div>
+          <label id="lbl-color">Мой цвет</label>
+          <div class="seg" role="group" aria-labelledby="lbl-color" id="seg-color">
+            <button type="button" data-color="w">Белые</button>
+            <button type="button" data-color="b">Чёрные</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="players" id="pl-top"></div>
+    <div class="board-wrap" id="game-board"></div>
+    <div class="players" id="pl-bottom"></div>
+    <div class="status-line" id="game-status" aria-live="polite"></div>
+    <div class="result" id="game-result" hidden>
+      <b id="game-result-text"></b>
+      <button class="btn" type="button" id="game-again">Новая партия</button>
+    </div>
+    <div class="controls">
+      <button class="btn" type="button" id="g-new"><span>＋</span>Новая</button>
+      <button class="btn" type="button" id="g-undo"><span>↶</span>Отменить</button>
+      <button class="btn" type="button" id="g-hint"><span>?</span>Подсказка</button>
+      <button class="btn" type="button" id="g-flip"><span>⇅</span>Развернуть</button>
+    </div>
+    <div class="moves" id="game-moves" aria-label="Записанные ходы"></div>
+    <p class="muted" style="margin:0;font-size:13px">Запись ходов в русской нотации: Кр — король, Ф — ферзь, Л — ладья, С — слон, К — конь; «:» — взятие, «+» — шах, «#» — мат, 0-0 — рокировка.</p>
+  </section>
+</div>
+
+<div class="tabbar">
+  <nav aria-label="Разделы">
+    <button class="tab" type="button" data-tab="lessons"><span class="ic" aria-hidden="true">♟&#xFE0E;</span>Уроки</button>
+    <button class="tab" type="button" data-tab="puzzles"><span class="ic" aria-hidden="true">♛&#xFE0E;</span>Задачи</button>
+    <button class="tab" type="button" data-tab="play"><span class="ic" aria-hidden="true">♚&#xFE0E;</span>Игра</button>
+  </nav>
+</div>
+
+<script src="engine.js"></script>
+<script>
+(function () {
+'use strict';
+const C = window.Chess;
+const $ = id => document.getElementById(id);
+const VS = '︎';
+const GLYPH = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
+const NAME = { k: 'король', q: 'ферзь', r: 'ладья', b: 'слон', n: 'конь', p: 'пешка' };
+const g = t => GLYPH[t] + VS;
+
+/* ---------- Хранилище прогресса (только на этом устройстве) ---------- */
+const KEY = 'perviy-hod-v1';
+let save = { lessons: {}, puzzles: {}, level: 2, color: 'w', game: null };
+try { const raw = localStorage.getItem(KEY); if (raw) save = Object.assign(save, JSON.parse(raw)); } catch (e) {}
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
+
+/* ---------- Доска ---------- */
+class Board {
+  constructor(host) {
+    this.wrap = host;
+    this.el = document.createElement('div');
+    this.el.className = 'board';
+    this.el.setAttribute('role', 'grid');
+    this.el.setAttribute('aria-label', 'Шахматная доска');
+    this.cells = [];
+    for (let i = 0; i < 64; i++) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'sq';
+      this.el.append(b); this.cells.push(b);
+    }
+    host.append(this.el);
+    this.el.addEventListener('click', e => { const t = e.target.closest('.sq'); if (t) this.tap(+t.dataset.sq); });
+    this.opts = {}; this.sel = -1; this.s = C.parseFEN('8/8/8/8/8/8/8/8 w - - 0 1');
+    this.marks = {}; this.flip = false; this.locked = false;
+  }
+  set(s, marks) {
+    this.s = s; this.marks = marks || {}; this.sel = -1; this.closePromo();
+    this._moves = null; this.render();
+  }
+  moves() {
+    if (!this._moves) this._moves = this.opts.getMoves ? this.opts.getMoves(this.s) : C.legal(this.s);
+    return this._moves;
+  }
+  tap(sq) {
+    if (this.locked) return;
+    if (this.opts.onTap) { this.opts.onTap(sq); return; }
+    if (this.opts.canMove && !this.opts.canMove()) return;
+    if (this.sel >= 0) {
+      const ms = this.moves().filter(m => m.from === this.sel && m.to === sq);
+      if (ms.length) {
+        if (ms.length > 1 && ms[0].promo) { this.askPromo(ms); return; }
+        this.sel = -1; this.opts.onMove(ms[0]); return;
+      }
+    }
+    const p = this.s.b[sq];
+    if (p && C.colorOf(p) === this.s.turn && this.moves().some(m => m.from === sq)) this.sel = this.sel === sq ? -1 : sq;
+    else this.sel = -1;
+    this.render();
+  }
+  askPromo(ms) {
+    this.closePromo();
+    const ov = document.createElement('div');
+    ov.className = 'promo';
+    const box = document.createElement('div'); box.className = 'promo-box';
+    box.innerHTML = '<b>Во что превратить пешку?</b>';
+    const row = document.createElement('div'); row.className = 'row';
+    for (const t of 'qrbn') {
+      const m = ms.find(x => x.promo.toLowerCase() === t);
+      const b = document.createElement('button'); b.type = 'button';
+      b.setAttribute('aria-label', NAME[t]);
+      b.innerHTML = `<span class="pc ${this.s.turn}">${g(t)}</span>`;
+      b.onclick = () => { this.closePromo(); this.sel = -1; this.opts.onMove(m); };
+      row.append(b);
+    }
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'btn ghost'; cancel.textContent = 'Отмена';
+    cancel.style.cssText = 'width:auto;height:auto;background:none;border:0';
+    cancel.onclick = () => this.closePromo();
+    box.append(row, cancel); ov.append(box); this.wrap.append(ov); this.promoEl = ov;
+  }
+  closePromo() { if (this.promoEl) { this.promoEl.remove(); this.promoEl = null; } }
+  render() {
+    const { s, marks } = this;
+    const selMoves = this.sel >= 0 ? this.moves().filter(m => m.from === this.sel) : [];
+    const checkSq = marks.noCheck ? -1 : (C.inCheck(s) ? s.b.indexOf(s.turn === 'w' ? 'K' : 'k') : -1);
+    for (let vi = 0; vi < 64; vi++) {
+      const sq = this.flip ? 63 - vi : vi, el = this.cells[vi];
+      const f = sq & 7, r = sq >> 3, light = (f + r) % 2 === 0;
+      const cls = ['sq', light ? 'l' : 'd'];
+      if (marks.last && (marks.last.from === sq || marks.last.to === sq)) cls.push('last');
+      if (sq === this.sel) cls.push('sel');
+      if (sq === checkSq) cls.push('check');
+      if (marks.stars && marks.stars.has(sq)) cls.push('star');
+      if (marks.target === sq) cls.push('target');
+      if (marks.hint && marks.hint.includes(sq)) cls.push('hint');
+      if (marks.flash && marks.flash.sq === sq) cls.push('flash-' + marks.flash.kind);
+      const mv = selMoves.find(m => m.to === sq);
+      if (mv) cls.push(mv.captured ? 'cap' : 'mv');
+      el.className = cls.join(' ');
+      el.dataset.sq = sq;
+      const p = s.b[sq];
+      let html = p ? `<span class="pc ${C.colorOf(p)}">${g(p.toLowerCase())}</span>` : '';
+      if ((vi & 7) === 0) html += `<span class="coord r">${8 - r}</span>`;
+      if (vi >> 3 === 7) html += `<span class="coord f">${'abcdefgh'[f]}</span>`;
+      el.innerHTML = html;
+      el.setAttribute('aria-label', C.sqName(sq) + (p ? ', ' + (C.colorOf(p) === 'w' ? 'белый ' : 'чёрный ') + NAME[p.toLowerCase()] : ''));
+    }
+  }
+}
+
+/* ---------- Уроки ---------- */
+const mateTest = (m, ns) => C.status(ns) === 'mate';
+const LESSONS = [
+  { id: 'board', group: 'Знакомство', glyph: 'p', title: 'Доска и поля',
+    text: [
+      'Шахматная доска состоит из <b>64 полей</b>: светлых и тёмных. Ряды слева направо называются <b>горизонталями</b> (1–8), ряды снизу вверх — <b>вертикалями</b> (a–h). Наклонные линии из полей одного цвета — <b>диагонали</b>.',
+      'У каждого поля есть имя: сначала буква вертикали, потом номер горизонтали. Например, <b>e4</b> — пересечение вертикали «e» и горизонтали «4». Доску ставят так, чтобы справа внизу было светлое поле.'
+    ],
+    task: { type: 'tap', targets: ['e4', 'a1', 'h8', 'd5', 'c7', 'g2'] } },
+  { id: 'rook', group: 'Как ходят фигуры', glyph: 'r', title: 'Ладья',
+    text: ['Ладья ходит <b>по прямой</b>: вперёд, назад, влево и вправо — на любое число свободных полей. Перепрыгивать через фигуры она не умеет.', 'Ладья стоит 5 пешек. Две ладьи — грозная сила в конце партии.'],
+    task: { type: 'collect', fen: '8/8/8/8/8/8/8/R7 w - - 0 1', stars: ['a6', 'f6', 'f2', 'h2'], par: 4, prompt: 'Собери все звёзды ладьёй.' } },
+  { id: 'bishop', group: 'Как ходят фигуры', glyph: 'b', title: 'Слон',
+    text: ['Слон ходит <b>по диагонали</b> на любое число свободных полей. Поэтому он всю партию остаётся на полях одного цвета: у каждого игрока есть «белопольный» и «чернопольный» слон.', 'Слон стоит примерно 3 пешки.'],
+    task: { type: 'collect', fen: '8/8/8/8/8/8/8/2B5 w - - 0 1', stars: ['e3', 'g5', 'd8', 'a5'], par: 4, prompt: 'Собери все звёзды слоном.' } },
+  { id: 'queen', group: 'Как ходят фигуры', glyph: 'q', title: 'Ферзь',
+    text: ['Ферзь — самая сильная фигура. Он ходит <b>как ладья и как слон</b> одновременно: по прямым и по диагоналям.', 'Ферзь стоит 9 пешек. Береги его и не выводи слишком рано: соперник будет нападать на него с выигрышем времени.'],
+    task: { type: 'collect', fen: '8/8/8/8/8/8/8/3Q4 w - - 0 1', stars: ['d7', 'a4', 'h4', 'e1'], par: 4, prompt: 'Собери все звёзды ферзём.' } },
+  { id: 'knight', group: 'Как ходят фигуры', glyph: 'n', title: 'Конь',
+    text: ['Конь ходит <b>буквой «Г»</b>: два поля по прямой и одно в сторону. Это единственная фигура, которая <b>перепрыгивает</b> через другие.', 'С каждым ходом конь меняет цвет поля: с белого прыгает на чёрное, с чёрного — на белое. Конь стоит 3 пешки.'],
+    task: { type: 'collect', fen: '8/8/8/8/8/8/8/1N6 w - - 0 1', stars: ['c3', 'e4', 'f6', 'h7'], par: 4, prompt: 'Собери все звёзды конём.' } },
+  { id: 'king', group: 'Как ходят фигуры', glyph: 'k', title: 'Король',
+    text: ['Король ходит <b>на одно поле</b> в любую сторону. Он не может встать на поле, которое атакует соперник.', 'Короля нельзя взять — цель всей игры поставить ему мат. Поэтому король бесценен.'],
+    task: { type: 'collect', fen: '8/8/8/8/8/8/8/4K3 w - - 0 1', stars: ['f2', 'g3', 'g4', 'f5', 'e6'], par: 5, prompt: 'Проведи короля по всем звёздам.' } },
+  { id: 'pawn', group: 'Как ходят фигуры', glyph: 'p', title: 'Пешка',
+    text: ['Пешка ходит <b>только вперёд на одно поле</b>. Из начальной позиции она может пойти сразу <b>на два поля</b>.', 'А бьёт пешка иначе — <b>по диагонали вперёд</b> на одно поле. Если пешка дойдёт до последней горизонтали, она превратится в другую фигуру.'],
+    task: { type: 'collect', fen: '8/3n4/8/2p5/8/8/1P6/8 w - - 0 1', stars: ['b4', 'c6', 'd8'], par: 5, prompt: 'Собери звёзды пешкой и съешь чёрные фигуры.' } },
+  { id: 'value', group: 'Основы игры', glyph: 'q', title: 'Ценность фигур',
+    text: ['Чтобы решать, какой размен выгоден, фигуры оценивают в пешках:'],
+    values: true,
+    textAfter: ['Если можно взять несколько фигур, обычно выбирай самую ценную. Отдавать ферзя за слона — плохая сделка.'],
+    task: { type: 'goal', fen: '4k3/2q5/5p2/3N4/8/8/8/4K3 w - - 0 1', prompt: 'Конь может взять пешку или ферзя. Сделай самый выгодный ход.',
+      test: m => m.captured === 'q', fail: (m) => m.captured ? 'Это пешка: 1 очко. А рядом стоит ферзь за 9.' : 'Этот ход ничего не выигрывает. Найди, кого можно съесть.',
+      hint: ['d5'] } },
+  { id: 'check', group: 'Основы игры', glyph: 'k', title: 'Шах',
+    text: ['<b>Шах</b> — это нападение на короля. Получив шах, игрок обязан сразу от него защититься, другие ходы делать нельзя.', 'Защититься можно тремя способами: <b>уйти</b> королём, <b>закрыться</b> другой фигурой или <b>взять</b> атакующую фигуру.'],
+    task: { type: 'goal', fen: '4k3/8/8/8/8/8/8/R3K3 w - - 0 1', prompt: 'Объяви шах чёрному королю.',
+      test: (m, ns) => C.inCheck(ns), fail: () => 'Этот ход не нападает на короля. Ладья должна встать с ним на одну линию.', hint: ['a1'] } },
+  { id: 'mate', group: 'Основы игры', glyph: 'k', title: 'Мат',
+    text: ['<b>Мат</b> — это шах, от которого нет защиты. Кто поставил мат, тот выиграл партию.', 'Частая ошибка — король, запертый собственными пешками на последней горизонтали. Это называется <b>мат по последней горизонтали</b>.'],
+    task: { type: 'goal', fen: '6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1', prompt: 'Поставь мат в 1 ход.', test: mateTest,
+      fail: (m, ns) => C.inCheck(ns) ? 'Шах есть, но король может уйти. Нужен мат.' : 'Это не шах. Посмотри на 8-ю горизонталь.', hint: ['a1', 'a8'] } },
+  { id: 'stalemate', group: 'Основы игры', glyph: 'k', title: 'Пат',
+    text: ['<b>Пат</b> — положение, когда игроку нечем ходить, но его король <b>не под шахом</b>. Пат — это ничья, даже если у соперника гора фигур.', 'Когда ты сильно впереди, следи, чтобы у чёрного короля оставался ход, пока ты не поставишь мат.'],
+    task: { type: 'goal', fen: 'k7/8/1K6/8/8/8/8/2Q5 w - - 0 1', prompt: 'Поставь мат в 1 ход и не допусти пата.', test: mateTest,
+      fail: (m, ns) => C.status(ns) === 'stalemate' ? 'Пат! Чёрным некуда ходить, но шаха нет — ничья.' : C.inCheck(ns) ? 'Шах, но король убегает.' : 'Это не мат.', hint: ['c1', 'c8'] } },
+  { id: 'castle', group: 'Особые ходы', glyph: 'r', title: 'Рокировка',
+    text: ['<b>Рокировка</b> — единственный ход сразу двумя фигурами. Король идёт на два поля в сторону ладьи, а ладья перепрыгивает через него.', 'Можно, если король и эта ладья ещё не ходили, между ними пусто, король не под шахом и не проходит через атакованное поле. Чтобы сделать рокировку, нажми на короля и на поле g1 или c1.'],
+    task: { type: 'goal', fen: 'r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1', prompt: 'Сделай рокировку (в любую сторону).',
+      test: m => !!m.castle, fail: () => 'Это обычный ход. Нажми на короля, потом на поле через одно от него.', hint: ['e1', 'g1', 'c1'] } },
+  { id: 'enpassant', group: 'Особые ходы', glyph: 'p', title: 'Взятие на проходе',
+    text: ['Если пешка соперника прыгнула на два поля и встала рядом с твоей пешкой, ты можешь взять её так, будто она сходила на одно. Это <b>взятие на проходе</b>.', 'Сделать это можно только сразу, следующим ходом. Чёрные только что сыграли d7–d5.'],
+    task: { type: 'goal', fen: '4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1', prompt: 'Возьми пешку d5 на проходе.', last: ['d7', 'd5'],
+      test: m => !!m.ep, fail: () => 'Пешка e5 может побить чёрную, встав на d6.', hint: ['e5', 'd6'] } },
+  { id: 'promotion', group: 'Особые ходы', glyph: 'q', title: 'Превращение пешки',
+    text: ['Дойдя до последней горизонтали, пешка превращается в <b>ферзя, ладью, слона или коня</b> своего цвета. Почти всегда выбирают ферзя.', 'Поэтому даже одна лишняя пешка в конце партии часто решает исход игры.'],
+    task: { type: 'goal', fen: '4k3/1P6/8/8/8/8/8/4K3 w - - 0 1', prompt: 'Проведи пешку в ферзи.',
+      test: m => m.promo === 'Q', fail: m => m.promo ? 'Можно, но ферзь сильнее. Выбери ферзя.' : 'Двигай пешку b7 вперёд.', hint: ['b7', 'b8'] } },
+  { id: 'opening', group: 'Как начинать партию', glyph: 'n', title: 'Правила дебюта',
+    text: ['Дебют — начало партии. Три главных правила: <b>займи центр</b> пешками (поля e4, d4, e5, d5), <b>выведи коней и слонов</b>, <b>сделай рокировку</b>.', 'Не ходи одной фигурой много раз и не выводи ферзя слишком рано.'],
+    task: { type: 'goal', fen: C.START, prompt: 'Сделай хороший первый ход: пешкой в центр или конём к центру.',
+      test: m => ['e4', 'd4', 'f3', 'c3'].includes(C.sqName(m.to)) && (m.piece === 'P' ? ['e4', 'd4'].includes(C.sqName(m.to)) : m.piece === 'N'),
+      fail: () => 'Неплохо, но лучше бороться за центр: e2–e4, d2–d4 или конь на f3/c3.', hint: ['e2', 'd2', 'g1', 'b1'] } },
+  { id: 'scholar', group: 'Как начинать партию', glyph: 'q', title: 'Защита от детского мата',
+    text: ['<b>Детский мат</b> — ловушка для новичков: белый ферзь и слон вместе бьют по полю f7, которое защищает только король.', 'Здесь ты играешь чёрными. Белые грозят Фh5:f7#. Защити пункт f7.'],
+    task: { type: 'goal', fen: 'r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3', prompt: 'Чёрные: найди ход, после которого у белых нет мата.',
+      test: (m, ns) => !C.hasMateIn1(ns),
+      fail: (m, ns) => { const mm = C.hasMateIn1(ns); return 'Не спасает: белые играют ' + C.san(ns, mm) + '. Попробуй Фe7 или g6.'; }, hint: ['d8', 'g7'] } },
+];
+
+const PUZZLES = [
+  { fen: '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', title: 'Последняя горизонталь', hint: 'd1' },
+  { fen: '1k6/8/1K6/8/8/8/8/7Q w - - 0 1', title: 'Ферзь и король', hint: 'h1' },
+  { fen: 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4', title: 'Детский мат', hint: 'h5' },
+  { fen: '6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1', title: 'Спёртый мат', hint: 'g5' },
+  { fen: 'rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2', title: 'Дурацкий мат', hint: 'd8' },
+  { fen: 'k7/8/K7/8/8/8/8/7R w - - 0 1', title: 'Ладья и король', hint: 'h1' },
+  { fen: '3rkr2/8/8/8/2Q5/8/8/4K3 w - - 0 1', title: 'Эполетный мат', hint: 'c4' },
+  { fen: 'r5k1/8/8/8/8/8/5PPP/6K1 b - - 0 1', title: 'Чёрные начинают', hint: 'a8' },
+  { fen: '6k1/5p1p/5PpQ/8/8/8/8/6K1 w - - 0 1', title: 'Пешка-помощник', hint: 'h6' },
+  { fen: '7k/R7/5N2/8/8/8/8/6K1 w - - 0 1', title: 'Арабский мат', hint: 'a7' },
+  { fen: '4k3/R7/4K3/8/8/8/8/8 w - - 0 1', title: 'Оппозиция', hint: 'a7' },
+  { fen: 'r1bqkbnr/ppp2ppp/2np4/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 0 4', title: 'Слабый пункт f7', hint: 'f3' },
+  { fen: '6k1/8/8/8/8/6qb/8/7K b - - 0 1', title: 'Ферзь под защитой', hint: 'g3' },
+];
+
+/* ---------- Навигация ---------- */
+const VIEWS = ['lessons', 'lesson', 'puzzles', 'puzzle', 'play'];
+const TAB_OF = { lessons: 'lessons', lesson: 'lessons', puzzles: 'puzzles', puzzle: 'puzzles', play: 'play' };
+function show(v) {
+  for (const x of VIEWS) $('v-' + x).hidden = x !== v;
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-current', t.dataset.tab === TAB_OF[v] ? 'page' : 'false'));
+  if (v === 'lessons') renderLessonList();
+  if (v === 'puzzles') renderPuzzleList();
+  if (v === 'play') game.render();
+  window.scrollTo(0, 0);
+}
+function go(tab) {
+  const h = '#' + tab;
+  if (location.hash !== h) location.hash = h; else show(tab);
+}
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => go(t.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+window.addEventListener('hashchange', route);
+function route() {
+  const h = location.hash.slice(1);
+  show(['lessons', 'puzzles', 'play'].includes(h) ? h : 'lessons');
+}
+
+/* ---------- Список уроков ---------- */
+function renderLessonList() {
+  const done = LESSONS.filter(l => save.lessons[l.id]).length;
+  $('lesson-count').textContent = `${done} из ${LESSONS.length}`;
+  $('lesson-bar').style.width = (done / LESSONS.length * 100) + '%';
+  const host = $('lesson-groups'); host.innerHTML = '';
+  const groups = [...new Set(LESSONS.map(l => l.group))];
+  for (const gname of groups) {
+    const wrap = document.createElement('div'); wrap.className = 'stack'; wrap.style.gap = '8px';
+    wrap.innerHTML = `<div class="eyebrow section-title">${gname}</div>`;
+    const ul = document.createElement('ul'); ul.className = 'lessons';
+    LESSONS.forEach((l, i) => {
+      if (l.group !== gname) return;
+      const li = document.createElement('li');
+      const firstLine = l.text[0].replace(/<[^>]+>/g, '');
+      li.innerHTML = `<button type="button" class="lesson-item ${save.lessons[l.id] ? 'done' : ''}">
+        <span class="glyph" aria-hidden="true">${g(l.glyph)}</span>
+        <span class="t"><b>${i + 1}. ${l.title}</b><span>${firstLine}</span></span>
+        <span class="check" aria-label="${save.lessons[l.id] ? 'пройден' : 'не пройден'}">${save.lessons[l.id] ? '✓' : ''}</span></button>`;
+      li.firstElementChild.addEventListener('click', () => openLesson(i));
+      ul.append(li);
+    });
+    wrap.append(ul); host.append(wrap);
+  }
+}
+
+/* ---------- Урок ---------- */
+const lessonBoard = new Board($('ls-board'));
+let L = null, LI = 0, LS = null;
+function note(id, text, kind) { const n = $(id); n.textContent = text; n.className = 'note' + (kind ? ' ' + kind : ''); }
+
+function openLesson(i) {
+  LI = i; L = LESSONS[i];
+  $('ls-num').textContent = `Урок ${i + 1} из ${LESSONS.length} · ${L.group}`;
+  $('ls-title').textContent = L.title;
+  let html = L.text.map(p => `<p>${p}</p>`).join('');
+  if (L.values) html += '<div class="values">' + [['p', 1], ['n', 3], ['b', 3], ['r', 5], ['q', 9]].map(([t, v]) =>
+    `<div><span class="g">${g(t)}</span><b>${v}</b></div>`).join('') + '</div>';
+  if (L.textAfter) html += L.textAfter.map(p => `<p>${p}</p>`).join('');
+  $('ls-text').innerHTML = html;
+  $('ls-done').hidden = true;
+  $('ls-next').textContent = i + 1 < LESSONS.length ? 'Следующий урок →' : 'К задачам →';
+  for (const x of VIEWS) $('v-' + x).hidden = x !== 'lesson';
+  window.scrollTo(0, 0);
+  startTask();
+}
+
+function startTask() {
+  const T = L.task;
+  lessonBoard.locked = false;
+  lessonBoard.opts = {};
+  $('ls-hint').hidden = T.type === 'tap';
+  note('ls-note', '');
+  if (T.type === 'tap') {
+    LS = { idx: 0, errors: 0 };
+    lessonBoard.flip = false;
+    lessonBoard.opts.onTap = sq => {
+      const target = C.sqIdx(T.targets[LS.idx]);
+      if (sq === target) {
+        LS.idx++;
+        if (LS.idx >= T.targets.length) { lessonBoard.set(lessonBoard.s, { flash: { sq, kind: 'good' } }); completeLesson('Ты знаешь, как называются поля.'); return; }
+        note('ls-note', 'Верно! ' + C.sqName(sq) + '.', 'good');
+        tapPrompt();
+        lessonBoard.set(lessonBoard.s, { flash: { sq, kind: 'good' } });
+      } else {
+        LS.errors++;
+        note('ls-note', `Это поле ${C.sqName(sq)}. Ищи ${T.targets[LS.idx]}: вертикаль «${T.targets[LS.idx][0]}», горизонталь ${T.targets[LS.idx][1]}.`, 'bad');
+        lessonBoard.set(lessonBoard.s, { flash: { sq, kind: 'bad' }, target: LS.errors >= 2 ? target : undefined });
+      }
+    };
+    lessonBoard.set(C.parseFEN('8/8/8/8/8/8/8/8 w - - 0 1'), {});
+    tapPrompt();
+  } else if (T.type === 'collect') {
+    const s = C.parseFEN(T.fen);
+    LS = { s, stars: new Set(T.stars.map(C.sqIdx)), moves: 0, last: null };
+    lessonBoard.flip = false;
+    lessonBoard.opts.getMoves = st => C.pseudo(Object.assign({}, st, { turn: 'w' })).filter(m => !m.promo || m.promo === 'Q');
+    lessonBoard.opts.onMove = m => {
+      const ns = C.make(LS.s, m); ns.turn = 'w'; ns.ep = -1;
+      LS.s = ns; LS.moves++; LS.last = m;
+      const got = LS.stars.delete(m.to);
+      const enemies = ns.b.filter(p => p && !C.isW(p)).length;
+      if (!LS.stars.size && !enemies) {
+        lessonBoard.set(ns, { last: m, noCheck: true });
+        completeLesson(LS.moves <= T.par ? `Всего за ${LS.moves} ${plural(LS.moves, 'ход', 'хода', 'ходов')}, лучше не бывает.` : `За ${LS.moves} ${plural(LS.moves, 'ход', 'хода', 'ходов')}. Можно и за ${T.par}: попробуй ещё раз.`);
+        return;
+      }
+      if (m.promo) note('ls-note', 'Пешка дошла до конца доски и стала ферзём!', 'good');
+      else if (m.captured) note('ls-note', 'Съедено! Осталось: ' + left(), 'good');
+      else if (got) note('ls-note', 'Звезда! Осталось: ' + left(), 'good');
+      else note('ls-note', 'Ходов: ' + LS.moves + '. Осталось: ' + left());
+      lessonBoard.set(ns, { last: m, stars: LS.stars, noCheck: true });
+    };
+    lessonBoard.set(s, { stars: LS.stars, noCheck: true });
+    $('ls-prompt').innerHTML = `<b>${T.prompt}</b><div class="muted">Нажми на фигуру, затем на поле, куда хочешь пойти. Можно уложиться в ${T.par} ${plural(T.par, 'ход', 'хода', 'ходов')}.</div>`;
+  } else {
+    const s = C.parseFEN(T.fen);
+    LS = { s };
+    lessonBoard.flip = s.turn === 'b';
+    const marks = T.last ? { last: { from: C.sqIdx(T.last[0]), to: C.sqIdx(T.last[1]) } } : {};
+    lessonBoard.opts.onMove = m => {
+      const ns = C.make(s, m);
+      if (T.test(m, ns, s)) {
+        lessonBoard.set(ns, { last: m });
+        lessonBoard.locked = true;
+        completeLesson('Ход ' + C.san(s, m) + ' — то, что нужно.');
+      } else {
+        lessonBoard.set(ns, { last: m });
+        lessonBoard.locked = true;
+        note('ls-note', T.fail(m, ns, s), 'bad');
+        setTimeout(() => { if (LS && LS.s === s) { lessonBoard.locked = false; lessonBoard.set(s, marks); } }, 1600);
+      }
+    };
+    lessonBoard.set(s, marks);
+    $('ls-prompt').innerHTML = `<b>${T.prompt}</b><div class="muted">${s.turn === 'w' ? 'Ты играешь белыми.' : 'Ты играешь чёрными, доска развёрнута.'}</div>`;
+  }
+  function left() { const e = LS.s.b.filter(p => p && !C.isW(p)).length; return LS.stars.size + e; }
+}
+function tapPrompt() {
+  const T = L.task;
+  $('ls-prompt').innerHTML = `<b>Нажми на поле <span style="font-family:var(--f-mono)">${T.targets[LS.idx]}</span></b><div class="muted">Поле ${LS.idx + 1} из ${T.targets.length}. Подписи букв и цифр — по краям доски.</div>`;
+}
+function plural(n, a, b, c) { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? b : c; }
+function completeLesson(sub) {
+  save.lessons[L.id] = true; persist();
+  note('ls-note', 'Отлично!', 'good');
+  $('ls-done-sub').textContent = sub;
+  $('ls-done').hidden = false;
+  lessonBoard.locked = true;
+  setTimeout(() => $('ls-done').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+}
+$('ls-reset').addEventListener('click', () => { $('ls-done').hidden = true; startTask(); });
+$('ls-hint').addEventListener('click', () => {
+  const T = L.task;
+  if (T.type === 'collect') {
+    const order = [...LS.stars];
+    note('ls-note', 'Звёзды подсвечены. Подумай, с какой начать, чтобы не делать лишних ходов.');
+    lessonBoard.set(LS.s, { stars: LS.stars, hint: order, last: LS.last, noCheck: true });
+  } else if (T.hint) {
+    lessonBoard.set(LS.s, Object.assign({}, lessonBoard.marks, { hint: T.hint.map(C.sqIdx) }));
+    note('ls-note', 'Обрати внимание на выделенные поля.');
+  }
+});
+$('ls-next').addEventListener('click', () => { if (LI + 1 < LESSONS.length) openLesson(LI + 1); else go('puzzles'); });
+
+/* ---------- Задачи ---------- */
+function renderPuzzleList() {
+  const done = PUZZLES.filter((p, i) => save.puzzles[i]).length;
+  $('pz-count').textContent = `${done} из ${PUZZLES.length}`;
+  $('pz-bar').style.width = (done / PUZZLES.length * 100) + '%';
+  const grid = $('pz-grid'); grid.innerHTML = '';
+  PUZZLES.forEach((p, i) => {
+    const b = document.createElement('button'); b.type = 'button';
+    b.className = 'pz' + (save.puzzles[i] ? ' done' : '');
+    b.innerHTML = `<b>${i + 1}</b><span>${save.puzzles[i] ? 'Решено' : (p.fen.split(' ')[1] === 'w' ? 'Ход белых' : 'Ход чёрных')}</span>`;
+    b.setAttribute('aria-label', `Задача ${i + 1}: ${p.title}`);
+    b.addEventListener('click', () => openPuzzle(i));
+    grid.append(b);
+  });
+}
+const puzzleBoard = new Board($('pz-board'));
+let PI = 0, PS = null;
+function openPuzzle(i) {
+  PI = i; const P = PUZZLES[i];
+  const s = C.parseFEN(P.fen); PS = s;
+  $('pz-num').textContent = `Задача ${i + 1} из ${PUZZLES.length}`;
+  $('pz-title').textContent = P.title;
+  $('pz-prompt').innerHTML = `<b>${s.turn === 'w' ? 'Белые' : 'Чёрные'} начинают и ставят мат в 1 ход.</b>`;
+  $('pz-done').hidden = true;
+  note('pz-note', '');
+  puzzleBoard.flip = s.turn === 'b';
+  puzzleBoard.locked = false;
+  puzzleBoard.opts = {
+    onMove: m => {
+      const ns = C.make(s, m);
+      puzzleBoard.set(ns, { last: m });
+      puzzleBoard.locked = true;
+      if (C.status(ns) === 'mate') {
+        save.puzzles[i] = true; persist();
+        note('pz-note', C.san(s, m) + ' — мат!', 'good');
+        $('pz-done-sub').textContent = 'Ход ' + C.san(s, m) + '. Королю некуда уйти.';
+        $('pz-next').textContent = i + 1 < PUZZLES.length ? 'Следующая →' : 'Сыграть партию →';
+        $('pz-done').hidden = false;
+      } else {
+        const st = C.status(ns);
+        note('pz-note', st === 'stalemate' ? C.san(s, m) + ' — пат, это ничья. Нужен мат.' : C.inCheck(ns) ? C.san(s, m) + ' — шах, но король спасается.' : C.san(s, m) + ' — не шах. Ищи ход с шахом.', 'bad');
+        setTimeout(() => { if (PS === s) { puzzleBoard.locked = false; puzzleBoard.set(s, {}); } }, 1500);
+      }
+    }
+  };
+  puzzleBoard.set(s, {});
+  for (const x of VIEWS) $('v-' + x).hidden = x !== 'puzzle';
+  window.scrollTo(0, 0);
+}
+$('pz-hint').addEventListener('click', () => {
+  puzzleBoard.set(PS, { hint: [C.sqIdx(PUZZLES[PI].hint)] });
+  note('pz-note', 'Матует фигура на выделенном поле.');
+});
+$('pz-show').addEventListener('click', () => {
+  const m = C.hasMateIn1(PS);
+  puzzleBoard.set(PS, { hint: [m.from, m.to] });
+  note('pz-note', 'Решение: ' + C.san(PS, m) + '. Сделай этот ход на доске.');
+});
+$('pz-next').addEventListener('click', () => { if (PI + 1 < PUZZLES.length) openPuzzle(PI + 1); else go('play'); });
+
+/* ---------- Партия ---------- */
+const gameBoard = new Board($('game-board'));
+const game = {
+  hist: [], // [{s, m, san}]
+  s: null, keys: [], thinking: false, hintMarks: null, timer: 0,
+  init() {
+    if (save.game && save.game.fens) {
+      try { this.restore(save.game); } catch (e) { this.reset(); }
+    } else this.reset(false);
+    gameBoard.opts = {
+      canMove: () => !this.thinking && this.s.turn === save.color && this.status() === 'play',
+      onMove: m => this.play(m)
+    };
+    this.render();
+  },
+  reset(autostart = true) {
+    clearTimeout(this.timer);
+    this.s = C.parseFEN(C.START); this.hist = []; this.keys = [C.posKey(this.s)]; this.thinking = false; this.hintMarks = null;
+    gameBoard.flip = save.color === 'b';
+    this.store();
+    if (autostart) { this.render(); this.maybeAI(); }
+  },
+  restore(gm) {
+    let s = C.parseFEN(C.START); this.hist = []; this.keys = [C.posKey(s)];
+    for (const mv of gm.moves) {
+      const m = C.legal(s).find(x => x.from === mv[0] && x.to === mv[1] && (x.promo || '') === (mv[2] || ''));
+      if (!m) break;
+      const sn = C.san(s, m); this.hist.push({ s, m, san: sn }); s = C.make(s, m); this.keys.push(C.posKey(s));
+    }
+    this.s = s; gameBoard.flip = save.color === 'b';
+  },
+  store() { save.game = { fens: true, moves: this.hist.map(h => [h.m.from, h.m.to, h.m.promo || '']) }; persist(); },
+  status() { return C.status(this.s, this.keys); },
+  play(m) {
+    const sn = C.san(this.s, m);
+    this.hist.push({ s: this.s, m, san: sn });
+    this.s = C.make(this.s, m); this.keys.push(C.posKey(this.s));
+    this.hintMarks = null;
+    this.store(); this.render(); this.maybeAI();
+  },
+  maybeAI() {
+    if (this.status() !== 'play' || this.s.turn === save.color) return;
+    this.thinking = true; this.render();
+    const s = this.s;
+    this.timer = setTimeout(() => {
+      const m = C.bestMove(s, +save.level);
+      this.thinking = false;
+      if (this.s === s && m) this.play(m); else this.render();
+    }, 350);
+  },
+  undo() {
+    if (this.thinking) { clearTimeout(this.timer); this.thinking = false; }
+    if (!this.hist.length) return;
+    let n = this.s.turn === save.color ? 2 : 1;
+    while (n-- > 0 && this.hist.length) { const h = this.hist.pop(); this.s = h.s; this.keys.pop(); }
+    if (this.s.turn !== save.color) { this.maybeAI(); }
+    this.hintMarks = null; this.store(); this.render();
+  },
+  hint() {
+    if (this.thinking || this.status() !== 'play' || this.s.turn !== save.color) return;
+    const m = C.bestMove(this.s, 3);
+    this.hintMarks = [m.from, m.to];
+    $('game-status').textContent = 'Подсказка: ' + C.san(this.s, m);
+    this.render(true);
+  },
+  render(keepStatus) {
+    const last = this.hist.length ? this.hist[this.hist.length - 1].m : null;
+    gameBoard.set(this.s, { last, hint: this.hintMarks || undefined });
+    document.querySelectorAll('#seg-level button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.level === +save.level)));
+    document.querySelectorAll('#seg-color button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.color === save.color)));
+    // ходы
+    const mv = $('game-moves'); let html = '';
+    this.hist.forEach((h, i) => {
+      if (i % 2 === 0) html += `<span class="n">${h.s.full}.</span>`;
+      if (i === 0 && h.s.turn === 'b') html += '<span>…</span>';
+      html += `<span${i === this.hist.length - 1 ? ' class="cur"' : ''}>${h.san}</span>`;
+    });
+    mv.innerHTML = html; mv.scrollTop = mv.scrollHeight;
+    // игроки и взятые фигуры
+    const count = c => { const o = {}; for (const p of this.s.b) if (p && C.colorOf(p) === c) o[p.toLowerCase()] = (o[p.toLowerCase()] || 0) + 1; return o; };
+    const full = { p: 8, n: 2, b: 2, r: 2, q: 1 }, VAL = { p: 1, n: 3, b: 3, r: 5, q: 9 };
+    const lost = c => { const o = count(c); let str = '', pts = 0; for (const t of 'qrbnp') { const k = Math.max(0, full[t] - (o[t] || 0)); str += g(t).repeat(k); pts += k * VAL[t]; } return { str, pts }; };
+    const lw = lost('w'), lb = lost('b');
+    const me = save.color, ai = me === 'w' ? 'b' : 'w';
+    const levelName = { 1: 'Новичок', 2: 'Любитель', 3: 'Разрядник' }[save.level];
+    const line = (c, who) => {
+      const took = c === 'w' ? lb : lw, gave = c === 'w' ? lw : lb, diff = took.pts - gave.pts;
+      return `<span class="who"><span class="dotc ${c}"></span>${who}</span><span class="captured" aria-label="взятые фигуры">${took.str}${diff > 0 ? `<span class="adv">+${diff}</span>` : ''}</span>`;
+    };
+    $('pl-top').innerHTML = line(ai, 'Компьютер · ' + levelName);
+    $('pl-bottom').innerHTML = line(me, 'Ты');
+    // статус
+    const st = this.status();
+    const res = $('game-result');
+    if (st !== 'play') {
+      let text;
+      if (st === 'mate') text = this.s.turn === me ? 'Мат. Компьютер победил' : 'Мат! Ты победил';
+      else text = 'Ничья: ' + { stalemate: 'пат', fifty: 'правило 50 ходов', material: 'не хватает фигур для мата', repetition: 'троекратное повторение' }[st];
+      $('game-result-text').textContent = text; res.hidden = false;
+      $('game-status').textContent = '';
+    } else {
+      res.hidden = true;
+      if (!keepStatus) {
+        const stEl = $('game-status');
+        stEl.className = 'status-line' + (this.thinking ? ' thinking' : '');
+        stEl.textContent = this.thinking ? 'Компьютер думает…' : (this.s.turn === me ? (C.inCheck(this.s) ? 'Тебе шах! Защити короля.' : 'Твой ход') : '');
+      }
+    }
+    $('g-undo').disabled = !this.hist.length;
+  }
+};
+document.querySelectorAll('#seg-level button').forEach(b => b.addEventListener('click', () => { save.level = +b.dataset.level; persist(); game.render(); }));
+document.querySelectorAll('#seg-color button').forEach(b => b.addEventListener('click', () => {
+  if (save.color === b.dataset.color) return;
+  save.color = b.dataset.color; persist(); game.reset();
+}));
+$('g-new').addEventListener('click', () => game.reset());
+$('game-again').addEventListener('click', () => game.reset());
+$('g-undo').addEventListener('click', () => game.undo());
+$('g-hint').addEventListener('click', () => game.hint());
+$('g-flip').addEventListener('click', () => { gameBoard.flip = !gameBoard.flip; game.render(true); });
+
+game.init();
+route();
+if (save.game && game.s.turn !== save.color) game.maybeAI();
+
+/* ---------- Установка на телефон (офлайн) ---------- */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+}
+})();
+</script>
+</body>
+</html>
