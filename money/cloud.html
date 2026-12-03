@@ -134,7 +134,34 @@ label.f textarea{min-height:70px;resize:vertical}
   .card{padding:12px}
   .card .val{font-size:17px}
   .up-item{flex-direction:column;gap:2px}
+  /* app-like phone layout */
+  .wrap{padding-block:12px 96px}
+  header{gap:8px}
+  #addBtn{display:none}
+  .actions .btn{padding:6px 12px;font-size:14px}
+  .toolbar{padding:10px 12px}
+  .seg{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{flex:0 0 auto;padding:7px 12px}
+  .toolbar select{flex:1 1 40%}
+  .toolbar input[type=search],.toolbar select,label.f input,label.f select,label.f textarea,.inline input{font-size:16px}
+  .row{padding:14px 12px}
+  .btn.sm{min-height:36px;padding:6px 12px}
+  dialog{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border-radius:0}
+  .dlg-head{padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+  .dlg-body{padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+  .dlg-foot{padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+  .dlg-foot .btn{flex:1;padding:11px 14px}
+  .dlg-foot span{display:none}
+  #confirmDlg{height:auto;margin:auto auto 0;border-radius:16px 16px 0 0}
+  .inline input[type=date],.inline input[type=number]{flex:1 1 40%}
+  .inline .btn{flex:1 1 100%}
+  #fab{display:flex}
+  .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 }
+.fab{display:none;position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);font-size:30px;line-height:1;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;z-index:50}
+.fab:disabled{opacity:.5}
+.fab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </style>
 
 <div class="wrap">
@@ -293,6 +320,7 @@ label.f textarea{min-height:70px;resize:vertical}
   </div>
 </dialog>
 
+<button class="fab" id="fab" type="button" aria-label="Добавить обязательство" data-add disabled>+</button>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -409,7 +437,7 @@ async function init(){
     note('Связь с хранилищем прервалась. Перезагрузите страницу.');
   });
 }
-function enable(){ ['#addBtn','#importBtn'].forEach(s=>$(s).disabled=false); $('#exportBtn').disabled=!downloads; }
+function enable(){ ['#addBtn','#importBtn','#fab'].forEach(s=>$(s).disabled=false); $('#exportBtn').disabled=!downloads; }
 
 /* ---------- render ---------- */
 function renderAll(){ renderCards(); renderUpcoming(); renderList(); }
